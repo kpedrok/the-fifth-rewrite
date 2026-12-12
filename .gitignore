@@ -9,3 +9,7 @@ dist/
 *.wav
 *.m4a
 *.mov
+
+# Narrated submission and local mixes stay off GitHub.
+The-Fifth-Rewrite-Subtitled.mp4
+The-Fifth-Rewrite-Narrated*.mp4

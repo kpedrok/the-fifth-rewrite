@@ -1,10 +1,14 @@
 # Paper
 
-[Read the final two-page paper](The-Fifth-Rewrite.pdf). It covers the original experiment, the held-out test and the complete 800-reply follow-up. Its evidence links point to a fixed historical revision so that the study remains verifiable across directory changes.
+**[Read the exact two-page PDF submitted to the hackathon](../submission/The-Fifth-Rewrite-Final.pdf)** · [Trace the claims to the data](../submission/README.md)
+
+The submitted PDF links to [a fixed revision of the evidence](https://github.com/kpedrok/the-fifth-rewrite/tree/790120c96716a22b398278a2172fc082737047ee/experiments). The same archive remains in [experiments](../experiments/).
+
+The [PDF in this folder](The-Fifth-Rewrite.pdf) accompanies the v1.1 recording kit. It adds descriptive counts for matched pairs and separates the two comparisons on page 2. Both versions use the same data.
 
 The [original manuscript](archive/Original.pdf) is preserved for comparison. This is also the version in the [original evidence archive](../experiments/the-fifth-rewrite-evidence.zip).
 
-## Rebuild
+## Rebuild the v1.1 kit paper
 
 Use the [build dependencies](../video/README.md#build-from-source), then run `make paper` from the repository root. It writes `build/paper/The-Fifth-Rewrite.pdf` and leaves the published PDF unchanged.
 

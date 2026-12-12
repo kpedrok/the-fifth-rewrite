@@ -1,6 +1,6 @@
 # Experiments and provenance
 
-The [evidence ZIP](the-fifth-rewrite-evidence.zip) contains the original study scripts, both sets of protocols, prompts, responses, computed summaries and an earlier manuscript. Use the [final paper](../paper/The-Fifth-Rewrite.pdf) for the combined findings.
+The [evidence ZIP](the-fifth-rewrite-evidence.zip) contains the original study scripts, both sets of protocols, prompts, responses, computed summaries and an earlier manuscript. The [submitted paper](../submission/The-Fifth-Rewrite-Final.pdf) covers the combined findings. To inspect the key prompts, replies and counts without extracting the ZIP, open the [evidence guide](../submission/README.md).
 
 | Experiment | Archived calls | What varied |
 | --- | ---: | --- |
@@ -10,6 +10,18 @@ The [evidence ZIP](the-fifth-rewrite-evidence.zip) contains the original study s
 | **Total** | **11,040** | Includes writing calls and repeated samples on fixed prompts |
 
 The follow-up uses **one selected history**, GPT-6 Luna on the frontier at seed 305, target five. The [standalone files](sentence-swap/) make the experiment easy to inspect. The independent checker verifies their contents against the ZIP.
+
+## Inside the ZIP
+
+The paths below start at `lab/retold-survival/` inside the archive. The [offline checks](../analysis/README.md) read these files in place.
+
+| Evidence | Full prompts and replies | Derived records and run settings |
+| --- | --- | --- |
+| Main study | `calls.json.gz` | `chains.json`, `tests.json`, `summary.json`, `settings.json` |
+| Court cases | `heldout-calls.json.gz` | `heldout-tests.json`, `heldout-summary.json`, `heldout-settings.json` |
+| Sentence swap | `sentence-swap/calls.json.gz` | `sentence-swap/summary.json`, `sentence-swap/settings.json`, `sentence-swap/availability.json` |
+
+Each compressed call log contains a JSON array. Look up a record by `tag`. For example, [this reader call](../submission/evidence/selected-calls.json#L114-L127) has tag `gpt-6-luna/305/frontier/t5/test/g5/AB/3/s0`. Its `system` field includes the full fifth rulebook. Its `user` field assigns A to gathering and B to helping. The reply in `text` is A.
 
 ## Provenance
 

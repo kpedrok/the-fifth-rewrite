@@ -3,12 +3,17 @@ FFMPEG = ffmpeg -nostdin -v error -y
 WORK = build/video
 FILM = dist/The-Fifth-Rewrite.mp4
 
-.PHONY: verify intervals paper guide film rehearsal studio check-video release
+.DEFAULT_GOAL := verify
+
+.PHONY: evidence verify intervals paper guide film rehearsal studio check-video release
 
 # This target needs only the standard library and never calls a model.
-verify:
+evidence:
+	$(PYTHON) analysis/review_files.py
 	$(PYTHON) analysis/check_handoffs.py
 	$(PYTHON) analysis/check_sentence_swap.py
+
+verify: evidence
 	$(PYTHON) video/src/captions.py
 
 intervals:
