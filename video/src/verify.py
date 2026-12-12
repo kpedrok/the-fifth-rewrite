@@ -41,7 +41,8 @@ for name, width, codecs in [
     assert (streams[0]["width"], streams[0]["height"]) == (width, width * 9 // 16)
     assert int(streams[0]["nb_frames"]) == END * 24
     assert float(info["format"]["duration"]) == END
-    assert abs(float(streams[1]["duration"]) - END) < 0.05
+    audio_seconds = float(streams[1]["duration"])
+    assert abs(audio_seconds - END) < 0.05, f"{name}: {audio_seconds}s audio, expected {END}s"
     assert not re.search(
         r"\bgithub\b|https?://|@\w+|\bpedro\b|\bkondak\b",
         voice + str(screens) + str(info),

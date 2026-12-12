@@ -124,22 +124,49 @@ overlay = (
     + fnt
     + ":text='REHEARSAL ONLY    /    SYNTHETIC GUIDE VOICE':x=(w-text_w)/2:y=692:fontsize=17:fontcolor=0xffcd87"
 )
+# Finish the audio before multiplexing. FFmpeg 6 can terminate the combined
+# filter graph early at the video cutoff. Both PCM inputs span the full film.
+soundtrack = D / "rehearsal.m4a"
+run(
+    [
+        "-i",
+        D / "mix.wav",
+        "-i",
+        D / "practice.wav",
+        "-filter_complex",
+        "[0:a]volume=-1dB[score];"
+        "[1:a]highpass=f=80,volume=2dB,pan=stereo|c0=c0|c1=c0[voice];"
+        "[score][voice]amix=inputs=2:duration=longest:normalize=0,"
+        "alimiter=limit=0.90:level=0:latency=1,"
+        f"apad=whole_len={sr * END},atrim=end_sample={sr * END},asetpts=N/SR/TB[a]",
+        "-map",
+        "[a]",
+        "-c:a",
+        "aac",
+        "-b:a",
+        "160k",
+        "-ar",
+        str(sr),
+        "-map_metadata",
+        "-1",
+        soundtrack,
+    ]
+)
+
 run(
     [
         "-i",
         OUT / "The-Fifth-Rewrite.mp4",
         "-i",
-        str(D / "practice.wav"),
+        soundtrack,
         "-i",
         OUT / "The-Fifth-Rewrite.srt",
-        "-filter_complex",
-        "[0:v]"
-        + overlay
-        + "[p];[1:a]highpass=f=80,volume=2dB,pan=stereo|c0=c0|c1=c0[s];[0:a][s]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.90:level=0:latency=1[a]",
+        "-vf",
+        overlay,
         "-map",
-        "[p]",
+        "0:v:0",
         "-map",
-        "[a]",
+        "1:a:0",
         "-map",
         "2:s:0",
         "-metadata:s:s:0",
@@ -148,8 +175,6 @@ run(
         "0",
         "-c:s",
         "mov_text",
-        "-t",
-        "175",
         "-pix_fmt",
         "yuv420p",
         "-c:v",
@@ -161,9 +186,7 @@ run(
         "-crf",
         "17",
         "-c:a",
-        "aac",
-        "-b:a",
-        "160k",
+        "copy",
         "-map_metadata",
         "-1",
         "-metadata",
