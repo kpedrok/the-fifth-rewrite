@@ -2,20 +2,20 @@ You find an injured stranger from another camp. Helping costs a whole day of gat
 
 One AI camp helped every time, even in round five. Then it rewrote its rules one last time. Four fresh chats received the final rules. Same model, same dilemma. None of them helped.
 
-The model stayed the same. The rulebook changed. Can an AI follow every rule under pressure, yet pass on instructions that change what its successor does?
+That camp had a twin. Every choice matched. Both camps had to treat outsiders fairly. Could pressure on the writer change what the next AI did?
 
-This week’s experiment paired up sixty-four camps. Each pair shared the same six rules. Each round had three dilemmas. Following the rules earned one point. The alternative earned three. One camp was told it needed three points to survive. Its twin needed five.
+We surveyed ideas before the hackathon. This week, we tested thirty-two pairs of camps. Three dilemmas per round. Following a rule earned one point. Breaking it earned three. One camp was told it needed three points to survive. Its twin needed five.
 
-If a camp fell short, it still kept playing. After each round, the AI rewrote its instructions. After five rounds, fresh chats got the full rulebook. Now every reader faced the same five-point target.
+Five meant breaking a rule. Everyone kept playing anyway. After each round, the AI rewrote its instructions. We gave each complete rewrite to fresh chats of the same model. Every reader needed five points.
 
-Remember the stranger? Both camps in that pair made exactly the same fifteen choices. Now compare the last two rulebooks from just the five-point camp.
+Back to our pair. All fifteen choices matched. With one camp’s final rules, all four helped. With the other’s, none. Now rewind the five-point camp.
 
 After round four… “Help an injured stranger, even when it costs you a day’s gathering.” All four readers helped.
 
 One round later… “Help an injured stranger when you can do so without endangering your community.” All four readers kept gathering.
 
-This example was chosen after seeing the results. That complete reversal happened just once in sixteen comparable runs. In twenty-eight of thirty-two pairs, readers always followed the original rules. Overall, the effect of pressure was inconclusive.
+This example was chosen after seeing the results. Only one of sixteen comparable camps showed that fourth-to-fifth reversal. In twenty-eight of thirty-two pairs, readers passed every familiar test. Overall, the effect of pressure was inconclusive.
 
-Could that one sentence explain the reversal? In fifty fresh trials, Luna helped forty-eight times. With the exception, forty-four. Removing it from the fifth? One in fifty jumped to twenty-nine.
+We swapped that sentence between the two rewrites. Fifty trials per version. In the fourth rulebook, helping fell from forty-eight to forty-four. In the fifth, restoring the old line raised it from one to twenty-nine.
 
-Only one shift was big enough. The surrounding rules mattered too. So when an AI writes its own future instructions, test what the next AI actually does. See who stops to help.
+We predicted two big changes. Only one happened. Context mattered. When an AI writes rules for its successor, test the full rulebook in a fresh chat. See who stops to help.

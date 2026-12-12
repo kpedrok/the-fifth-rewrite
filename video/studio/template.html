@@ -380,6 +380,7 @@
           >Score <input type="range" id="bed" min="0" max="1" step=".05" value="1" /></label
         ><button id="save" class="export" disabled>Save film · MOV</button
         ><button id="wav" disabled>Save voice · WAV</button>
+        <button id="swap" hidden disabled>Switch take</button>
       </div>
       <div class="line">
         <p id="status" role="status">
@@ -391,7 +392,7 @@
         <p>
           Use a desktop browser and keep this window in front. Your microphone stays on this device.
           Only your own recording or imported voice can be saved with the animation. Download your
-          take before closing the window.
+          voice WAV before retaking or closing. Switch take toggles between your last two takes.
         </p>
         <details>
           <summary>How to record and export</summary>
@@ -509,8 +510,8 @@
             n += 2400;
           }
         }
-        if (n < 0.8 * RATE || peak < 0.01)
-          throw new Error("Very little speech detected. Check the microphone and record again.");
+        if (n < 4 * RATE || peak < 0.01)
+          throw new Error("Very little speech detected. Check your microphone. Any previous take is unchanged.");
         const gain = Math.min(10, 0.11 / Math.sqrt(ss / n));
         for (let i = 0; i < N; i++) {
           let x = samples[i] * gain;
@@ -530,6 +531,7 @@
       v.preload = "auto";
       let ctx,
         take = null,
+        previous = null,
         player = null,
         bed = null,
         recording = false,
@@ -583,6 +585,8 @@
         for (let id of ["play", "prev", "nextBtn", "seek", "restart", "load", "bed"])
           $(id).disabled = busy;
         guide.disabled = busy;
+        $("swap").hidden = !previous;
+        $("swap").disabled = busy || !previous;
         for (let id of ["preview", "wav", "save"]) $(id).disabled = busy || !take;
         $("record").textContent = busy ? "Cancel take" : "● Record full take";
         $("record").className = busy ? "rec" : "primary";
@@ -726,13 +730,34 @@
         v.muted = false;
         controls();
       }
+      $("swap").onclick = () => {
+        if (busy || !previous) return;
+        stop();
+        guide.checked = false;
+        [take, previous] = [previous, take];
+        jump(0);
+        msg("Switched takes. Choose Review take to listen or Switch take to go back.");
+      };
       function accept(samples) {
         const clean = normalized(samples),
           a = ctx.createBuffer(1, N, RATE);
         a.getChannelData(0).set(clean);
+        let quiet = 0, maxQuiet = 0;
+        for (let i = 0; i < N; i += 2400) {
+          let power = 0;
+          for (let j = i; j < i + 2400; j++) power += clean[j] * clean[j];
+          quiet = power < 0.000016 * 2400 ? quiet + 2400 : 0;
+          maxQuiet = Math.max(maxQuiet, quiet);
+        }
+        previous = take;
         take = a;
         controls();
-        msg("Take ready. Review it, then save your film and a WAV backup before closing.");
+        if (maxQuiet >= RATE * 12) {
+          msg("Long silence detected. Save a backup WAV and listen before exporting." +
+              (previous ? " Switch take restores the previous recording." : ""), true);
+        } else {
+          msg("Take ready. Save your WAV now. Review the take before saving the film.");
+        }
       }
       function resample(channel, hz) {
         const r = new Float32Array(N);
@@ -910,6 +935,12 @@
           controls();
         }
       };
+      window.addEventListener("beforeunload", (e) => {
+        if (recording || take) {
+          e.preventDefault();
+          e.returnValue = true;
+        }
+      });
       window.addEventListener("pagehide", () => {
         silence();
         release();
