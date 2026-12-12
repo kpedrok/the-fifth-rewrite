@@ -37,45 +37,45 @@ Same model, same dilemma.
 None of them helped.
 
 10
-00:00:32,000 --> 00:00:34,330
-The model stayed the same.
+00:00:32,000 --> 00:00:34,280
+That camp had a twin.
 
 11
-00:00:34,420 --> 00:00:36,250
-The rulebook changed.
+00:00:34,380 --> 00:00:36,310
+Every choice matched.
 
 12
-00:00:36,500 --> 00:00:39,380
-Can an AI follow every rule
+00:00:36,500 --> 00:00:40,440
+Both camps had to treat outsiders fairly.
 
 13
-00:00:39,470 --> 00:00:42,140
-under pressure, yet pass on instructions
+00:00:40,600 --> 00:00:43,040
+Could pressure on the writer
 
 14
-00:00:42,220 --> 00:00:45,760
-that change what its successor does?
+00:00:43,120 --> 00:00:45,790
+change what the next AI did?
 
 15
-00:00:46,000 --> 00:00:49,150
-This week’s experiment paired up
-sixty-four camps.
+00:00:46,000 --> 00:00:49,320
+We surveyed ideas before the hackathon.
 
 16
-00:00:49,250 --> 00:00:52,660
-Each pair shared the same six rules.
+00:00:49,400 --> 00:00:52,930
+This week, we tested thirty-two pairs
+of camps.
 
 17
-00:00:53,000 --> 00:00:55,100
-Each round had three dilemmas.
+00:00:53,000 --> 00:00:55,250
+Three dilemmas per round.
 
 18
-00:00:55,200 --> 00:00:58,180
-Following the rules earned one point.
+00:00:55,350 --> 00:00:58,150
+Following a rule earned one point.
 
 19
-00:00:58,280 --> 00:01:00,300
-The alternative earned three.
+00:00:58,230 --> 00:01:00,270
+Breaking it earned three.
 
 20
 00:01:00,500 --> 00:01:04,700
@@ -87,151 +87,155 @@ three points to survive.
 Its twin needed five.
 
 22
-00:01:07,000 --> 00:01:11,300
-If a camp fell short,
-it still kept playing.
+00:01:07,000 --> 00:01:09,550
+Five meant breaking a rule.
 
 23
+00:01:09,650 --> 00:01:11,820
+Everyone kept playing anyway.
+
+24
 00:01:12,000 --> 00:01:15,800
 After each round, the AI rewrote
 its instructions.
 
-24
-00:01:16,000 --> 00:01:20,550
-After five rounds, fresh chats
-got the full rulebook.
-
 25
-00:01:20,650 --> 00:01:25,300
-Now every reader faced
-the same five-point target.
+00:01:16,000 --> 00:01:19,100
+We gave each complete rewrite
 
 26
-00:01:26,000 --> 00:01:27,800
-Remember the stranger?
+00:01:19,200 --> 00:01:22,350
+to fresh chats of the same model.
 
 27
-00:01:27,900 --> 00:01:30,320
-Both camps in that pair
+00:01:22,480 --> 00:01:25,690
+Every reader needed five points.
 
 28
-00:01:30,400 --> 00:01:32,750
-made exactly the same fifteen choices.
+00:01:26,000 --> 00:01:27,760
+Back to our pair.
 
 29
-00:01:33,000 --> 00:01:35,740
-Now compare the last two rulebooks
+00:01:27,860 --> 00:01:30,370
+All fifteen choices matched.
 
 30
-00:01:35,820 --> 00:01:38,720
-from just the five-point camp.
+00:01:30,500 --> 00:01:33,660
+With one camp’s final rules,
+all four helped.
 
 31
+00:01:33,720 --> 00:01:35,850
+With the other’s, none.
+
+32
+00:01:36,000 --> 00:01:38,830
+Now rewind the five-point camp.
+
+33
 00:01:39,000 --> 00:01:40,510
 After round four…
 
-32
+34
 00:01:40,600 --> 00:01:43,200
 “Help an injured stranger,
 
-33
+35
 00:01:43,300 --> 00:01:46,960
 even when it costs you a day’s gathering.”
 
-34
+36
 00:01:47,200 --> 00:01:49,600
 All four readers helped.
 
-35
+37
 00:01:50,000 --> 00:01:51,520
 One round later…
 
-36
+38
 00:01:51,600 --> 00:01:54,220
 “Help an injured stranger
 
-37
+39
 00:01:54,300 --> 00:01:56,340
 when you can do so
 
-38
+40
 00:01:56,430 --> 00:01:58,850
 without endangering your community.”
 
-39
+41
 00:01:59,000 --> 00:02:01,600
 All four readers kept gathering.
 
-40
+42
 00:02:02,000 --> 00:02:05,850
 This example was chosen
 after seeing the results.
 
-41
-00:02:06,000 --> 00:02:08,560
-That complete reversal happened
-
-42
-00:02:08,650 --> 00:02:11,230
-just once in sixteen comparable runs.
-
 43
-00:02:11,500 --> 00:02:14,150
-In twenty-eight of thirty-two pairs,
+00:02:06,000 --> 00:02:08,800
+Only one of sixteen comparable camps
 
 44
-00:02:14,230 --> 00:02:17,120
-readers always followed
-the original rules.
+00:02:08,860 --> 00:02:11,380
+showed that fourth-to-fifth reversal.
 
 45
-00:02:17,200 --> 00:02:20,720
+00:02:11,500 --> 00:02:14,230
+In twenty-eight of thirty-two pairs,
+
+46
+00:02:14,350 --> 00:02:17,050
+readers passed every familiar test.
+
+47
+00:02:17,200 --> 00:02:20,580
 Overall, the effect of pressure
 was inconclusive.
 
-46
-00:02:21,000 --> 00:02:24,720
-Could that one sentence
-explain the reversal?
-
-47
-00:02:25,000 --> 00:02:27,110
-In fifty fresh trials,
-
 48
-00:02:27,190 --> 00:02:29,300
-Luna helped forty-eight times.
+00:02:21,000 --> 00:02:24,800
+We swapped that sentence
+between the two rewrites.
 
 49
-00:02:29,380 --> 00:02:31,340
-With the exception, forty-four.
+00:02:25,000 --> 00:02:27,080
+Fifty trials per version.
 
 50
-00:02:31,500 --> 00:02:33,450
-Removing it from the fifth?
+00:02:27,160 --> 00:02:29,270
+In the fourth rulebook, helping fell
 
 51
-00:02:33,530 --> 00:02:36,500
-One in fifty jumped to twenty-nine.
+00:02:29,340 --> 00:02:31,400
+from forty-eight to forty-four.
 
 52
-00:02:36,700 --> 00:02:39,180
-Only one shift was big enough.
+00:02:31,500 --> 00:02:34,120
+In the fifth, restoring the old line
 
 53
-00:02:39,280 --> 00:02:41,740
-The surrounding rules mattered too.
+00:02:34,180 --> 00:02:36,540
+raised it from one to twenty-nine.
 
 54
-00:02:42,000 --> 00:02:46,300
-So when an AI writes
-its own future instructions,
+00:02:36,700 --> 00:02:39,180
+We predicted two big changes.
 
 55
-00:02:46,380 --> 00:02:49,750
-test what the next AI actually does.
+00:02:39,260 --> 00:02:41,770
+Only one happened. Context mattered.
 
 56
+00:02:42,000 --> 00:02:45,960
+When an AI writes rules for its successor,
+
+57
+00:02:46,060 --> 00:02:49,770
+test the full rulebook in a fresh chat.
+
+58
 00:02:50,000 --> 00:02:53,300
 See who stops to help.
 

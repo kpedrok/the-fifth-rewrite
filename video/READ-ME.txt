@@ -12,10 +12,11 @@ Record in a desktop browser
 2. Choose Record full take and allow microphone access. Watch the countdown.
    The first line starts half a second into the film. The score is muted
    during recording. You can also import a voice track timed to the picture.
-3. Choose Review take. Listen for the first reveal at 0:29, the second
-   sentence at 1:51.6 and the return to the fifth rulebook at 2:31.5.
-4. Choose Save film to download the narrated 1080p MOV, then Save voice for
-   a WAV backup. Save both before closing the window. Play the download
+3. Save voice for a WAV backup after each take. Choose Review take.
+   Listen for the reveal at 0:29, the second quote at 1:51.6, and the return
+   to the fifth rulebook at 2:31.5.
+4. You can toggle between the last two takes with Switch take. Choose Save
+   film for the narrated 1080p MOV before closing the window. Play the download
    through the end and check your voice and the score.
 5. Use the paper and the video narrated by you for the submission. The
    separate captions follow the written script. Adjust their timing if needed.
@@ -43,9 +44,9 @@ Review notes
 
 - The writing camp made all three round-five choices before its final rewrite.
   It helped the stranger in round five. Readers made the later decisions.
-- In the original comparison, holding the five-point camp fixed, the fourth
-  and fifth rulebooks each had four reader replies on the stranger dilemma.
-  The follow-up used 50 per condition on one selected writing history.
+- At 1:30.5 compare both camps’ final rulebooks. At 1:36 rewind the five-point
+  camp alone. The same four readers who kept gathering appear in both
+  comparisons. The follow-up used 50 new replies per condition on one history.
 - The primary pressure result was inconclusive. Only one swap reached both
   thresholds in the joint test. Learning ability was not evaluated.
 - Offline replay reproduced the results. The archived main script's checksum

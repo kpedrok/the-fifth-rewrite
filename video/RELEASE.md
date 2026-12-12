@@ -1,4 +1,6 @@
-Two camps made the same fifteen choices. Fresh readers of their final rulebooks made different decisions. The paper reports the 32-pair experiment and the 800-reply follow-up on one selected history.
+The film now shows both camps’ final rulebooks side by side before rewinding the five-point camp at 1:36. The paper and offline checks report how often the choices matched. The pressure result remains inconclusive. The 800 fresh replies test successive rewrites of a single camp.
+
+The recorder keeps the last two accepted takes in memory, warns about long silences and rejects nearly silent recordings. Save a WAV after each take.
 
 **For the full set, download The-Fifth-Rewrite-Kit.zip.** The automatic source archives contain the research and rendering code.
 

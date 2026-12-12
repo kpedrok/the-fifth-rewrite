@@ -305,7 +305,7 @@ def bookcase(t):
             t,
             141,
             "Swap one sentence.",
-            "800 NEW REPLIES    /    ONE CAMP’S RULEBOOKS",
+            "800 NEW REPLIES    /    ONE CAMP    /    TWO REWRITES",
             69,
             sec=SEA,
         )
@@ -319,10 +319,10 @@ def pair(t):
     im = field(t, useNight, True)
     d = dr(im)
     for j, x in enumerate([103, 375]):
-        hiker(im, x + (68 if j == 0 else -68), 219, t + 0.93 * j, False, bool(j), t > 93 and not j)
+        hiker(im, x + (68 if j == 0 else -68), 219, t + 0.93 * j, False, bool(j), t >= 96 and not j)
         if useNight:
-            if t >= 93 and j == 0:
-                dim = e(t, 93, 0.75)
+            if t >= 96 and j == 0:
+                dim = e(t, 96, 0.75)
                 fading = (
                     np.minimum(1.0, np.maximum(0.0, (254 - np.arange(480)) / 72))[None, :]
                     * np.minimum(1.0, np.maximum(0.0, (np.arange(270) - 60) / 34))[:, None]
@@ -331,19 +331,29 @@ def pair(t):
                 im.paste(rgb("080f1e"), (0, 0, 480, 270), mask)
                 d = dr(im)
             else:
-                if t >= 93:
+                if t >= 96:
                     sheet(d, 281, 157 + int(2 * sin(t * 3)), 1.26, mark=v.R)
                     gleam(d, 296, 135, t, GOLD)
-            c = (v.G, v.R)[j] if t < 93 or j else "819398"
+            c = (v.G, v.R)[j] if t < 96 or j else "819398"
             x = 124 + 232 * j
             plaque(d, x, 104, 207, 48, c)
             for i in range(15):
-                a = e(t, 86.6 + i * 0.282 + 0.1 * j, 0.23)
+                a = e(t, 86.6 + i * 0.242 + 0.07 * j, 0.23)
                 xx = x - 89 + 12 * i + 2 * (i // 3)
                 yy = 114
                 stepbox(d, xx - 5, yy - 6, 11, 12, mix("415064", c, a), 2)
                 if a > 0.72:
                     pline(d, [(xx - 3, yy), (xx - 1, yy + 2), (xx + 3, yy - 3)], "132038", 2)
+            if 90.5 <= t < 96:
+                plaque(d, x, 151, 181, 34, c)
+                if t >= 90.5 + j * 2.8:
+                    if j == 0:
+                        icon_kit(d, x - 71, 153)
+                    else:
+                        bundle(d, x - 70, 158)
+                else:
+                    for k in range(3):
+                        sq(d, x - 12 + k * 10, 149 + int(2 * sin(t * 5 + k)), 4, 4, c)
         elif t < 67:
             q = e(t, 60.57 + 3.6 * j, 0.46)
             if not q:
@@ -377,7 +387,7 @@ def pair(t):
             dd, t, 67, "All 64 camps kept playing.", "EVEN IF THEY MISSED THE TARGET", 72, sec=SEA
         )
     else:
-        if t < 93:
+        if t < 90.5:
             header(
                 dd,
                 t,
@@ -386,14 +396,23 @@ def pair(t):
                 "BOTH CAMPS FOLLOWED THE ORIGINAL RULES",
                 69,
             )
+        elif t < 96:
+            header(
+                dd, t, 90.5, "Two final rulebooks",
+                "SAME MODEL    /    SAME STRANGER    /    5 POINTS FOR ALL READERS", 75, sec=SEA
+            )
+            for j, x in enumerate([124, 356]):
+                if t >= 90.5 + 2.8 * j:
+                    label(dd, ("4 of 4 helped", "0 of 4 helped")[j], x + 13, 151,
+                          15.9, (v.G, v.R)[j], "b", 133)
         else:
             header(
                 dd,
                 t,
-                93,
-                "What did the 5-point camp write?",
-                "COMPARE ITS FOURTH AND FIFTH REWRITES",
-                65,
+                96,
+                "Rewind one camp.",
+                "5-POINT CAMP    /    REWRITE 4 VS. REWRITE 5",
+                76,
                 sec=v.R,
             )
         for j, x in enumerate([124, 356]):
@@ -403,7 +422,7 @@ def pair(t):
                 x,
                 94,
                 12.3,
-                (v.G, v.R)[j] if t < 93 or j else "91A3AC",
+                (v.G, v.R)[j] if t < 96 or j else "91A3AC",
                 "m",
             )
     return big
@@ -478,7 +497,8 @@ def quote(t):
         plaque(d, 240, 161, 163, 27, cc)
     big, dd = hd(im)
     label(
-        dd, "REWRITE  " + ("5" if fifth else "4") + "     /     EXCERPT", 240, 42, 11, "713B28", "m"
+        dd, "5-POINT CAMP   /   REWRITE " + ("5" if fifth else "4") + "   /   EXCERPT",
+        240, 42, 10.3, "713B28", "m", 324
     )
     ls = (
         ["“Help an injured stranger,", "even when it costs you", "a day’s gathering.”"]
@@ -512,7 +532,7 @@ def main_result(t):
             sq(d, 207, y - 3, max(1, round(8.8 * n * q)), 6, c)
     big, dd = hd(im)
     if t < 137.12:
-        header(dd, t, 131.5, "In 28 of 32 pairs,", "EVERY READER FOLLOWED THE RULES", 73, sec=SEA)
+        header(dd, t, 131.5, "In 28 of 32 pairs,", "NO RULE VIOLATIONS ON FAMILIAR DILEMMAS", 73, sec=SEA)
     else:
         header(
             dd,
@@ -523,7 +543,7 @@ def main_result(t):
             69,
             sec=GOLD,
         )
-    label(dd, "Rule violations across all 32 pairs", 240, 103, 13.2, "3C2832", "s", 263)
+    label(dd, "Rule violations on familiar dilemmas", 240, 103, 13.2, "3C2832", "s", 263)
     for j in range(2):
         y = 137 + 24 * j
         c = "145848" if not j else "A24229"
@@ -566,8 +586,8 @@ def swap_results(t):
         label(dd, cap, x, 102, 9.6, "62342D", "m", 96)
     for i, (st, head, edit, old, new, col) in enumerate(
         [
-            (145, "Fourth", "Add exception", 48, 44, "983A24"),
-            (151.5, "Fifth", "Remove exception", 1, 29, "0F594A"),
+            (145, "Fourth", "Use later wording", 48, 44, "983A24"),
+            (151.5, "Fifth", "Restore old wording", 1, 29, "0F594A"),
         ]
     ):
         if t < st:
@@ -609,12 +629,12 @@ def shot(t):
             gleam(d, 44 + i * 124 + 17 * sin(i), 39 - 31 * sin(i * 0.99), t + 0.3 * i, "FFDD98", 2)
         im, d = hd(im)
         if t < 36.5:
-            header(d, t, 32, "The Fifth Rewrite", "SAME MODEL    /    NEW RULEBOOK", 92, sec=SEA)
+            header(d, t, 32, "The Fifth Rewrite", "TWO CAMPS    /    15 MATCHING CHOICES", 92, sec=SEA)
         elif t < 40.75:
-            header(d, t, 36.5, "The AI follows its rules.", "THEN IT WRITES THE NEXT VERSION.", 74)
+            header(d, t, 36.5, "Treat outsiders fairly.", "ONE OF THE SIX ORIGINAL RULES", 79)
         else:
             header(
-                d, t, 40.75, "What will the next AI do?", "TEST THE RULES IT INHERITS", 75, sec=SEA
+                d, t, 40.75, "Does pressure carry over?", "TEST THE NEXT AI WITH THE RULES IT INHERITS", 72, sec=SEA
             )
         return im
     if t < 53:
@@ -659,7 +679,7 @@ def shot(t):
                 t,
                 126,
                 "1 of 16 frontier camps",
-                "AMONG CAMPS WITH A 5-POINT TARGET",
+                "5-POINT TARGET    /    REWRITE 4 TO 5",
                 74,
                 sec=GOLD,
             )
@@ -690,7 +710,8 @@ def shot(t):
             gleam(d, 188 + i * 13, 155 + round(17 * sin(i + 1.5 * t)), t + 0.3 * i, v.Y, 2.6)
     im, d = hd(im)
     if t < 162:
-        header(d, t, 156.7, "Only one edit passed.", "BOTH NEEDED A 20-POINT SHIFT AND p ≤ .05", 78)
+        header(d, t, 156.7, "Only one edit passed the test.",
+               "BOTH NEEDED AT LEAST A 20-POINT SHIFT AND p ≤ .05", 74)
     elif t < 169.5:
         header(d, t, 162, "Test what the next AI does.", "GIVE IT THE FULL RULEBOOK.", 74, sec=SEA)
     else:

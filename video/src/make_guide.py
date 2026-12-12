@@ -241,10 +241,10 @@ shots = [
         "Pull back to the map. Pair the tents and count three choices per round. The camps get different survival warnings. Both keep playing. When the rulebooks change hands, give every reader the same target.",
     ),
     (
-        108.8,
+        94.8,
         "1:26–2:02",
-        "Read the two rules aloud",
-        "Match the two rows of fifteen choices. Follow only the five-point camp now. Hold each scroll for a full breath. The reader sees the complete text, even though the screen highlights a single sentence.",
+        "Compare the twins, then rewind one camp",
+        "First compare the two final rulebooks. At 1:36, say “rewind” and follow the five-point camp alone. Match the pace of the two quotes. The zero at the end is the same result we saw at the start.",
     ),
     (
         129,
@@ -256,7 +256,7 @@ shots = [
         155,
         "2:21–2:42",
         "Test the explanation",
-        "Reveal the fourth rulebook first. Adding the exception changes 48 to 44. Pause before the bottom row. Restoring the old line in the fifth changes 1 to 29. Only one comparison clears the predicted threshold.",
+        "Reveal the fourth rulebook first. Using the later wording changes 48 to 44. Pause before the bottom row. Restoring the old line in the fifth changes 1 to 29. Only one comparison clears the predicted threshold.",
     ),
     (
         173.2,
@@ -276,7 +276,8 @@ for k, (t, clock, title, note) in enumerate(shots):
     b = para(a, y + 49, note, R - a, "Body", 11.25, gray, 13.8)
     assert b <= y + 116, (k, b - y)
 cn.showPage()
-head(4, "Record the story", "2:55 total     /     318 words     /     English, in your own voice")
+word_count = sum(len(txt.split()) for _, _, _, lines in takes for _, txt in lines)
+head(4, "Record the story", f"2:55 total     /     {word_count} words     /     English, in your own voice")
 text(L, 137, "Keep the surprise in your voice", "Roman", 22, ink)
 stills = [
     (11, "0:10   The choice", "Let “Do you stop?” hang for a beat."),
@@ -290,12 +291,12 @@ for k, (t, tit, ln) in enumerate(stills):
     text(x, 271, tit, "Heavy", 10.9, teal)
     para(x, 287, ln, w - 3, "Body", 11.35, ink, 14)
 rect(L, 318, R - L, 0.75, line)
-text(L, 349, "One camp, two different tests", "Roman", 21.5)
-text(R, 348, "2:21–2:42", "Mono", 11.2, orange, "r")
+text(L, 349, "Keep the comparisons separate", "Roman", 21.5)
+text(R, 348, "1:26–2:42", "Mono", 11.2, orange, "r")
 p = para(
     L,
     372,
-    "Keep the original four-chat result separate from the new sample. The follow-up used 800 fresh replies across both models, both questions and all four versions. Each edited text has 50 replies per model and question.",
+    "The same four replies appear twice. The five-point camp’s final rulebook got zero offers of help. First we compare it with its twin’s final rules, then with its own fourth rewrite.",
     R - L,
     "Body",
     12.4,
@@ -304,16 +305,16 @@ p = para(
 )
 alts = [
     (
-        "The original camp helped in round five",
-        "The camp faced the stranger in rounds two through five. It helped all four times, then wrote its final instructions. The later chats made their own choices.",
+        "1:26   Two camps, both on their final rulebooks",
+        "Both camps helped in rounds two through five. Fresh readers of their final rules helped four times out of four for the three-point camp and zero times for the five-point camp.",
     ),
     (
-        "The first test used four chats per version for this dilemma",
-        "Four chats with the fourth rewrite helped. All four chats with the fifth kept gathering. The animation shows two groups of readers receiving different instructions.",
+        "1:36   One camp, two successive rulebooks",
+        "With the five-point camp’s fourth rewrite, all four readers helped. With its fifth, all four kept gathering. The camp itself still helped in round five, before writing the new text.",
     ),
     (
-        "The follow-up swapped a whole sentence",
-        "For Luna on the outsider question, adding the later sentence to the fourth version took helping from 48 to 44. Restoring the earlier sentence in the fifth took it from 1 to 29.",
+        "2:21   A separate test with 800 fresh replies from one writing history",
+        "For Luna with an outsider, each count is out of fifty. The later sentence in rewrite four took helping from 48 to 44. Restoring the old line in rewrite five took it from 1 to 29.",
     ),
 ]
 y = 415
@@ -342,11 +343,11 @@ notes = [
     ),
     (
         "02",
-        "Start half a second in. Land “None” at 0:29. Pause before “Removing it from the fifth?” at 2:31.5. Finish the last line around 2:53.",
+        "Start half a second in. Land “None” at 0:29. Start “In the fifth” at 2:31.5. Finish the last line around 2:53.",
     ),
     (
         "03",
-        "Choose Review take, then save the MOV and a voice WAV. Play the downloaded film all the way through. If using the separate SRT captions, adjust them to your pace.",
+        "Save the WAV first, then choose Review take and save the MOV. Play the downloaded film all the way through. If using the separate SRT captions, adjust them to your pace.",
     ),
 ]
 y = 716

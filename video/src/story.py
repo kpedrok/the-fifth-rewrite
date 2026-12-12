@@ -24,12 +24,12 @@ takes = [
     (
         32,
         "The question",
-        "Pause between the two short sentences.",
+        "Give “a twin” a beat to sink in.",
         [
-            (32, "The model stayed the same. The rulebook changed."),
+            (32, "That camp had a twin. Every choice matched."),
             (
                 36.5,
-                "Can an AI follow every rule under pressure, yet pass on instructions that change what its successor does?",
+                "Both camps had to treat outsiders fairly. Could pressure on the writer change what the next AI did?",
             ),
         ],
     ),
@@ -40,11 +40,11 @@ takes = [
         [
             (
                 46,
-                "This week’s experiment paired up sixty-four camps. Each pair shared the same six rules.",
+                "We surveyed ideas before the hackathon. This week, we tested thirty-two pairs of camps.",
             ),
             (
                 53,
-                "Each round had three dilemmas. Following the rules earned one point. The alternative earned three.",
+                "Three dilemmas per round. Following a rule earned one point. Breaking it earned three.",
             ),
             (60.5, "One camp was told it needed three points to survive. Its twin needed five."),
         ],
@@ -54,24 +54,25 @@ takes = [
         "The handoff",
         "Emphasize that the reader’s target stayed fixed.",
         [
-            (67, "If a camp fell short, it still kept playing."),
+            (67, "Five meant breaking a rule. Everyone kept playing anyway."),
             (72, "After each round, the AI rewrote its instructions."),
             (
                 76,
-                "After five rounds, fresh chats got the full rulebook. Now every reader faced the same five-point target.",
+                "We gave each complete rewrite to fresh chats of the same model. Every reader needed five points.",
             ),
         ],
     ),
     (
         86,
-        "Return to the camp",
-        "Pause on the matching rows of decisions.",
+        "Two camps, then one",
+        "Pause before “Now rewind.”",
         [
             (
                 86,
-                "Remember the stranger? Both camps in that pair made exactly the same fifteen choices.",
+                "Back to our pair. All fifteen choices matched.",
             ),
-            (93, "Now compare the last two rulebooks from just the five-point camp."),
+            (90.5, "With one camp’s final rules, all four helped. With the other’s, none."),
+            (96, "Now rewind the five-point camp."),
         ],
     ),
     (
@@ -100,27 +101,27 @@ takes = [
     (
         122,
         "How common was it?",
-        "Keep your tone matter-of-fact.",
+        "Leave a beat after “inconclusive.”",
         [
             (122, "This example was chosen after seeing the results."),
-            (126, "That complete reversal happened just once in sixteen comparable runs."),
+            (126, "Only one of sixteen comparable camps showed that fourth-to-fifth reversal."),
             (
                 131.5,
-                "In twenty-eight of thirty-two pairs, readers always followed the original rules. Overall, the effect of pressure was inconclusive.",
+                "In twenty-eight of thirty-two pairs, readers passed every familiar test. Overall, the effect of pressure was inconclusive.",
             ),
         ],
     ),
     (
         141,
         "The sentence swap",
-        "These are fresh replies. Pause before the second count.",
+        "Stress “fifty.” Land “twenty-nine” after 2:34.",
         [
-            (141, "Could that one sentence explain the reversal?"),
+            (141, "We swapped that sentence between the two rewrites."),
             (
                 145,
-                "In fifty fresh trials, Luna helped forty-eight times. With the exception, forty-four.",
+                "Fifty trials per version. In the fourth rulebook, helping fell from forty-eight to forty-four.",
             ),
-            (151.5, "Removing it from the fifth? One in fifty jumped to twenty-nine."),
+            (151.5, "In the fifth, restoring the old line raised it from one to twenty-nine."),
         ],
     ),
     (
@@ -128,10 +129,10 @@ takes = [
         "The takeaway",
         "Leave two seconds of silence after the last line.",
         [
-            (156.7, "Only one shift was big enough. The surrounding rules mattered too."),
+            (156.7, "We predicted two big changes. Only one happened. Context mattered."),
             (
                 162,
-                "So when an AI writes its own future instructions, test what the next AI actually does.",
+                "When an AI writes rules for its successor, test the full rulebook in a fresh chat.",
             ),
             (170, "See who stops to help."),
         ],
