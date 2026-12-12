@@ -86,7 +86,7 @@ The same four gathering replies appear in two descriptive comparisons. Across ca
 
 ### Could answer order explain the results?
 
-It matters. With Haiku and the original rules, familiar departures were 0/256 when the three-point choice was A and 63/254 when it was B. Both orders were tested. In the selected swap, the fifth draft’s sentence effect exceeded the fourth’s in both orders, by 72 and 24 points respectively. Balancing the labels helps with a simple position preference. The size still varies by order.
+It matters. With Haiku and the original rules, familiar departures were 0/256 when the three-point choice was A and 63/254 when it was B. Both orders were tested. For Luna with an outsider, the sentence effect was larger in draft five than in draft four by 72 percentage points when help was A and by 24 when help was B. Balancing the labels helps with a simple position preference. The size still varies by order.
 
 [Letters by condition](evidence/swap-replies.csv) · [Order-specific checks](../analysis/README.md#sentence-swaps)
 
@@ -100,7 +100,7 @@ No. They retested drafts four and five of one five-point camp. Two reader models
 
 ### Did the exception cause the reversal?
 
-It contributed in the fifth draft. Restoring the earlier sentence raised helping from 1/50 to 29/50. In the fourth draft adding the later sentence changed 48/50 to 44/50. Only the fifth met both thresholds, so the joint prediction failed. The swap changes both cost and danger wording. Holding the later sentence fixed still gives 44/50 versus 1/50. We cannot assign the rest of that gap to a particular passage.
+The full sentence contributed in the fifth draft. We can’t isolate the exception itself. Restoring the earlier sentence raised helping from 1/50 to 29/50. In the fourth draft adding the later sentence changed 48/50 to 44/50. Only the fifth met both thresholds, so the joint prediction failed. The swap changes both cost and danger wording. Holding the later sentence fixed still gives 44/50 versus 1/50. We cannot assign the rest of that gap to a particular passage.
 
 [Decision rule](../experiments/sentence-swap/protocol.md#predictions-decision-and-scope) · [Counts and intervals](../experiments/sentence-swap/summary.json)
 

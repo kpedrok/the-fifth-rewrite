@@ -5,7 +5,7 @@ FILM = dist/The-Fifth-Rewrite.mp4
 
 .DEFAULT_GOAL := verify
 
-.PHONY: evidence verify intervals paper guide film rehearsal studio check-video release
+.PHONY: evidence verify intervals paper guide film rehearsal studio check-video release presentation
 
 # This target needs only the standard library and never calls a model.
 evidence:
@@ -18,6 +18,9 @@ verify: evidence
 
 intervals:
 	$(PYTHON) analysis/check_intervals.py
+
+presentation: evidence
+	$(PYTHON) presentation/build.py
 
 paper:
 	$(PYTHON) paper/build.py
