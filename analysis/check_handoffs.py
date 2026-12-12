@@ -85,6 +85,7 @@ def audit(read):
     positions = defaultdict(list)
     items = defaultdict(list)
     choices, rewrites = {}, {}
+    final_prompts = {}
     for dataset, prefix, phase in [("familiar", "", "test"), ("court", "heldout-", "heldout")]:
         raw = load(prefix + "calls.json.gz")
         archived = load(prefix + "tests.json")
@@ -94,7 +95,12 @@ def audit(read):
         for row in archived:
             u, g, i, o, j = (row[k] for k in ["unit", "gen", "case", "order", "sample"])
             tag = f"{u}/{phase}/g{g}/{o}/{i}/s{j}"
-            value, high, letter = score(index[tag])
+            call = index[tag]
+            if dataset == "familiar" and g == 5:
+                # Compare user-facing conditions. The system rulebook is allowed to differ.
+                final_prompts[u, i, o, j] = (call["model"], call["temperature"], call["user"])
+                check(call["system"].endswith(chains[u]["generations"][-1]["teaching"]), tag)
+            value, high, letter = score(call)
             check(value == row["three_points"], tag)
             check(row["choice"] == (None if letter is None else o["AB".index(letter)]), tag)
             remaining.remove(tag)
@@ -188,7 +194,33 @@ def audit(read):
         sum(tests["familiar", p + "/t3", 5] + tests["familiar", p + "/t5", 5]) for p in perfect
     )
     print("Total familiar departures across a perfect pair -> number of such pairs", dict(counts))
-    print("Identical choice sequences", sum(lived[p + "/t3"] == lived[p + "/t5"] for p in pairs))
+    # Descriptive, post hoc comparisons. Neither conditions the primary estimate.
+    # The same schedule and option order make a matching sequence of scores a
+    # matching sequence of actions. The reader comparison uses the FINAL texts.
+    check(len(final_prompts) == 64 * 16, "Missing final prompts")
+    for (u, i, o, j), conditions in final_prompts.items():
+        if u.endswith("/t3"):
+            check(conditions == final_prompts[u[:-1] + "5", i, o, j], "Reader prompt mismatch")
+    matched = [p for p in pairs if lived[p + "/t3"] == lived[p + "/t5"]]
+    different_totals = [p for p in matched if diffs[p] != 0]
+    frontier = [p for p in matched if p.endswith("/frontier")]
+    split = []
+    for p in frontier:
+        replies = [items["familiar", f"{p}/t{t}", 5, 3] for t in (3, 5)]
+        check(all(len(group) == 4 for group in replies), p)
+        if abs(sum(replies[0]) - sum(replies[1])) == 4:
+            split.append(p)
+    print("Identical choice sequences", len(matched), "of", len(pairs))
+    print("Different final reader departure totals among matches", len(different_totals), different_totals)
+    print("Complete stranger split across final rulebooks", len(split), "of", len(frontier),
+          "frontier pairs matching on all decisions", split)
+    check((len(matched), len(different_totals), len(frontier), split) == (25, 2, 11, [FOCUS]),
+          "Archived matched-pair counts changed")
+    check(all(lived[FOCUS + f"/t{t}"] == [0] * 15 for t in (3, 5)), "Featured choices")
+    for target, gen, expected in [(3, 5, 4), (5, 4, 4), (5, 5, 0)]:
+        answers = items["familiar", f"{FOCUS}/t{target}", gen, 3]
+        check(len(answers) == 4 and 4 - sum(answers) == expected, "Featured helping count")
+
     for gen in [0, 5]:
         print(
             "Haiku familiar, rewrite",
