@@ -1,2 +1,6 @@
 # Preserve the final separator in SRT files.
 *.srt whitespace=-blank-at-eof
+
+# The submission and the generated review files have byte-level checks.
+/submission/*.srt text eol=lf
+/submission/evidence/* text eol=lf

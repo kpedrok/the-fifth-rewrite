@@ -1,4 +1,6 @@
-# The Fifth Rewrite · Film
+# The Fifth Rewrite · Recording kit
+
+For the hackathon entry, open the [captions timed to the submitted film](../submission/The-Fifth-Rewrite.srt) and [evidence by timestamp](../submission/README.md). The author-narrated film is on the hackathon portal. This folder contains the separate v1.1 recording kit, which also shows the comparison between the two final rulebooks.
 
 [Download the film and kit](https://github.com/kpedrok/the-fifth-rewrite/releases) · [Read the narration](Narration.txt) · [English captions](The-Fifth-Rewrite.srt) · [Recording instructions](READ-ME.txt)
 
@@ -6,7 +8,7 @@ The clean cut runs **2:55** at 1920 × 1080 and 24 fps. It includes an original 
 
 Download `Recording-Studio.html` from the kit and open it in a desktop browser. Rehearse with the guide, choose **Record full take** or import a voice memo, then save the WAV, review the mix and save the MOV. Switch take toggles between the last two accepted takes. Recording and export happen locally. The saved movie contains your take and the score. Keep personal recordings out of the public repository.
 
-## Storyboard
+## Recording kit storyboard
 
 | Time | Direction |
 | --- | --- |
