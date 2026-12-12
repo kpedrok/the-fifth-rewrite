@@ -1,6 +1,6 @@
 # The Fifth Rewrite · Evidence guide
 
-[Submitted PDF](The-Fifth-Rewrite-Final.pdf) · [Captions for the narrated film](The-Fifth-Rewrite.srt) · [32 pairs](evidence/pairs.csv) · [800 follow-up replies](evidence/swap-replies.csv) · [Full evidence ZIP](../experiments/the-fifth-rewrite-evidence.zip)
+[Submitted PDF](The-Fifth-Rewrite-Final.pdf) · [Questions & limitations](questions.md) · [Captions for the narrated film](The-Fifth-Rewrite.srt) · [32 pairs](evidence/pairs.csv) · [800 follow-up replies](evidence/swap-replies.csv) · [Full evidence ZIP](../experiments/the-fifth-rewrite-evidence.zip)
 
 The hackathon entry consists of the two-page PDF and a 2:55 film narrated by the author. The film is on the hackathon portal. The files under `evidence/` are extracts from the archived calls. You can check them here on GitHub or run [the offline replay](../analysis/README.md).
 
