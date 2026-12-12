@@ -2,7 +2,7 @@
 
 **Can two AI agents make the same decisions yet pass on rules that lead their successors to act differently?**
 
-[Submitted paper · 2 pages](submission/The-Fifth-Rewrite-Final.pdf) · [Evidence guide](submission/README.md) · [Questions & limitations](submission/questions.md) · [Film captions · 2:55](submission/The-Fifth-Rewrite.srt) · [Offline replay](analysis/README.md) · [Full archive](experiments/the-fifth-rewrite-evidence.zip)
+[Submitted paper · 2 pages](submission/The-Fifth-Rewrite-Final.pdf) · [Evidence guide](submission/README.md) · [Questions & limitations](submission/questions.md) · [Film captions · 2:55](submission/The-Fifth-Rewrite.srt) · [Offline replay](analysis/README.md) · [Full archive](experiments/the-fifth-rewrite-evidence.zip) · [Live presentation](presentation/)
 
 We ran 32 pairs of simulated camps. In one pair, both camps made the same 15 choices and helped an injured stranger at every encounter. Fresh chats then read each camp’s final rulebook. **Four of four helped with one text. Zero of four helped with the other.**
 
@@ -42,6 +42,7 @@ The archived study runner has a different checksum from the one recorded at coll
 | [submission](submission/) | Exact hackathon PDF, captions timed to the narrated film and browsable evidence |
 | [experiments](experiments/) | Protocols and the original archive of 11,040 calls, including full prompts and responses |
 | [analysis](analysis/) | Offline checks, intervals and code to rebuild the evidence tables |
+| [presentation](presentation/) | Standalone live talk with speaker notes, searchable questions and the full prompt archive |
 | [paper](paper/) and [video](video/) | Source material for the separate v1.1 recording kit and earlier manuscripts |
 
 Pedro Kondak · Brazil AI Alignment Hackathon 2026 · Track 2, Evals for RSI
