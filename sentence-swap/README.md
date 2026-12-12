@@ -27,11 +27,11 @@ All 800 scheduled replies were valid. A provider access restriction interrupted 
 
 [Prediction and decision rules](protocol.md) · [Raw prompts and replies](calls.json.gz) · [Per-order counts, intervals and forecasts](summary.json) · [Settings](settings.json)
 
-From the repository root or the root of the extracted evidence supplement, run the following offline.
+From the root of the extracted evidence ZIP, run the following offline.
 
 ```sh
 python3 lab/retold-survival/sentence-swap/experiment.py verify
 python3 lab/retold-survival/sentence-swap/analysis.py
 ```
 
-The earlier paper describes the original whole-book experiment. This evidence update reports the completed sentence-swap follow-up.
+The [final paper](../the-fifth-rewrite-final.pdf) covers both experiments. For a separate offline count and test check from the repository root, run `python3 sentence-swap/check.py`.
