@@ -1,0 +1,45 @@
+name: Publish film and paper
+
+on:
+  push:
+    branches: [main]
+    paths: ['video/VERSION']
+
+# Only merging a new release version into main publishes a kit.
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Install rendering dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-venv
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Replay the data, render the film and check the recorder
+        run: |
+          make PYTHON=.venv/bin/python release
+          (cd dist && sha256sum -c SHA256SUMS)
+
+      - name: Create the versioned download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat video/VERSION)
+          [[ "$version" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release create "$version" --target "$GITHUB_SHA" \
+            --title "The Fifth Rewrite · $version" --notes-file video/RELEASE.md \
+            dist/The-Fifth-Rewrite-Kit.zip dist/The-Fifth-Rewrite.pdf \
+            dist/The-Fifth-Rewrite.mp4 dist/Fifth-Rewrite-Narration.pdf \
+            dist/Rehearsal-Only.mp4 dist/Recording-Studio.html \
+            dist/Narration.txt dist/The-Fifth-Rewrite.srt dist/SHA256SUMS

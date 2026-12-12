@@ -1,0 +1,12 @@
+{
+  "name": "the-fifth-rewrite",
+  "private": true,
+  "description": "Fonts for the optional paper and animation builds",
+  "dependencies": {
+    "@expo-google-fonts/dm-mono": "0.4.2",
+    "@expo-google-fonts/fraunces": "0.4.3",
+    "@expo-google-fonts/inter": "0.4.3",
+    "@expo-google-fonts/lato": "0.4.1",
+    "@expo-google-fonts/merriweather": "0.4.2"
+  }
+}

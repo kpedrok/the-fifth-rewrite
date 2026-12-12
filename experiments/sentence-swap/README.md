@@ -23,15 +23,15 @@ Both secondary forecasts missed. Luna’s fifth-text restoration raised insider 
 
 ## Evidence and offline replay
 
-All 800 scheduled replies were valid. A provider access restriction interrupted the original batch. The collector preserved the 400 Haiku replies and resumed all 400 Luna requests on the original pinned route. The availability file records the earlier interruption. Total metered cost was $0.02434.
+All 800 scheduled replies were valid. A provider access restriction interrupted the original batch. The collector preserved the 400 Haiku replies and resumed all 400 Luna requests on the original pinned route. The availability file in the ZIP records the earlier interruption. Total metered cost was $0.02434.
 
 [Prediction and decision rules](protocol.md) · [Raw prompts and replies](calls.json.gz) · [Per-order counts, intervals and forecasts](summary.json) · [Settings](settings.json)
 
-From the root of the extracted evidence ZIP, run the following offline.
+From the root of the extracted [evidence ZIP](../the-fifth-rewrite-evidence.zip), run the following offline.
 
 ```sh
 python3 lab/retold-survival/sentence-swap/experiment.py verify
 python3 lab/retold-survival/sentence-swap/analysis.py
 ```
 
-The [final paper](../the-fifth-rewrite-final.pdf) covers both experiments. For a separate offline count and test check from the repository root, run `python3 sentence-swap/check.py`.
+The [final paper](../../paper/The-Fifth-Rewrite.pdf) covers both experiments. For a separate offline count and test check from the repository root, run `python3 analysis/check_sentence_swap.py`.

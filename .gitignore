@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.ruff_cache/
+node_modules/
+build/
+dist/
+.DS_Store
+*.wav
+*.m4a
+*.mov

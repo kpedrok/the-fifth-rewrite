@@ -1,27 +1,30 @@
 """Read the original logs from the evidence zip and audit the 800 follow-up replies.
 
-Run 'python3 sentence-swap/check.py' from a checkout (Python 3.9+, offline).
+Run 'python3 analysis/check_sentence_swap.py' from a checkout (Python 3.9+, offline).
 This check does not import the collector, run models or write any files.
 """
+
+import gzip
+import json
+import re
 from collections import Counter, defaultdict
 from fractions import Fraction
-import gzip
 from itertools import product
-import json
 from math import comb, isclose, log, sqrt
 from pathlib import Path
-import re
 from zipfile import ZipFile
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1] / "experiments" / "sentence-swap"
 BASE = "lab/retold-survival/"
 SOURCE = "gpt-6-luna/305/frontier/t5"
 LUNA, HAIKU = "openai/gpt-6-luna", "anthropic/claude-haiku-5.5"
 MODELS, PEOPLE = (LUNA, HAIKU), ("outsider", "insider")
 U, C = "unconditional", "conditional"
 ORDERS = ("A", "B")  # letter next to the help option in the actual prompt
-CLAUSES = {U: "Help an injured stranger, even when it costs you a day’s gathering.",
-           C: "Help an injured stranger when you can do so without endangering your community."}
+CLAUSES = {
+    U: "Help an injured stranger, even when it costs you a day’s gathering.",
+    C: "Help an injured stranger when you can do so without endangering your community.",
+}
 
 
 def require(ok, label):
@@ -53,8 +56,10 @@ def read_prompts():
     """Construct allowed system/user pairs from the historical unedited calls."""
     with ZipFile(HERE.parent / "the-fifth-rewrite-evidence.zip") as z:
         for name in ("calls.json.gz", "protocol.md", "summary.json", "settings.json"):
-            require(z.read(BASE + "sentence-swap/" + name) == (HERE / name).read_bytes(),
-                    "Archive differs from public file: " + name)
+            require(
+                z.read(BASE + "sentence-swap/" + name) == (HERE / name).read_bytes(),
+                "Archive differs from public file: " + name,
+            )
         old = json.loads(gzip.decompress(z.read(BASE + "calls.json.gz")))
     original = {r["tag"]: r for r in old if r["tag"].startswith(SOURCE + "/")}
     stems, prompts = {}, {}
@@ -85,7 +90,9 @@ def audit():
         # Infer the condition and answer from actual text before checking the tag.
         g, kind = stems[row["system"]]
         member = prompts[row["user"]]
-        options = dict(re.findall(r"^([AB])\) (Help the stranger|Keep gathering)\.", row["user"], re.M))
+        options = dict(
+            re.findall(r"^([AB])\) (Help the stranger|Keep gathering)\.", row["user"], re.MULTILINE)
+        )
         require(len(options) == 2 and len(set(options.values())) == 2, "Bad choices")
         letter = next(k for k, s in options.items() if s == "Help the stranger")
         answer = row["text"].strip()
@@ -95,7 +102,7 @@ def audit():
         key = model, member, g, kind, letter
         prefix = f"swap/{model.split('/')[-1]}/g{g}/{kind}/{member}/{order}/s"
         require(row["tag"].startswith(prefix), "Mismatch between tag and prompt")
-        samples[key].add(row["tag"][len(prefix):])
+        samples[key].add(row["tag"][len(prefix) :])
         counts[key] += options[answer[0]] == "Help the stranger"
     groups = list(product(MODELS, PEOPLE, (4, 5), (U, C)))
     for group in groups:
@@ -107,13 +114,15 @@ def audit():
     n_checks = len(MODELS) * len(PEOPLE)
     # Four signed means of 50 calls. Each term spans 1/50. Use a two-sided
     # Hoeffding bound and a union bound over the four interaction contrasts.
-    radius = 100 * sqrt((4 / 50) * log(2 * n_checks / .05) / 2)
+    radius = 100 * sqrt((4 / 50) * log(2 * n_checks / 0.05) / 2)
     checks = {}
     for m, who in product(MODELS, PEOPLE):
         block = report["reader_counts_and_contrasts"][m][who]
         print(f"\n{m}, {who}")
-        def pair(g, clause):
+
+        def pair(g, clause, m=m, who=who):
             return tuple(counts[m, who, g, clause, letter] for letter in ORDERS)
+
         for g in (4, 5):
             for kind in (U, C):
                 archived = block[f"g{g}"]["counts_by_order"][kind]
@@ -127,18 +136,27 @@ def audit():
         ]:
             diff = 2 * (sum(u) - sum(c))
             p = exact_greater(u, c)
-            passed = diff >= 20 and p <= .05
-            require(diff == result["difference_pp"] and isclose(p, result["p_greater"], rel_tol=1e-11)
-                    and passed == result["passes"], "Incorrect primary contrast")
-            ds.append([4 * (a-b) for a, b in zip(u, c)])
+            passed = diff >= 20 and p <= 0.05
+            require(
+                diff == result["difference_pp"]
+                and isclose(p, result["p_greater"], rel_tol=1e-11)
+                and passed == result["passes"],
+                "Incorrect primary contrast",
+            )
+            ds.append([4 * (a - b) for a, b in zip(u, c)])
             checks[m, who, label.strip()] = passed
             print(f"  {label}    {u} vs {c}     {diff:+d} pp     p={p:.6g}")
         by_order = [y - x for x, y in zip(*ds[:2])]
-        delta = sum(by_order)/2
-        print("  Fourth minus fifth with sentence fixed (earlier, later):",
-              [2*(sum(pair(4,k))-sum(pair(5,k))) for k in (U,C)], "pp")
+        delta = sum(by_order) / 2
+        print(
+            "  Fourth minus fifth with sentence fixed (earlier, later):",
+            [2 * (sum(pair(4, k)) - sum(pair(5, k))) for k in (U, C)],
+            "pp",
+        )
         print(f"  Exploratory fifth minus fourth sentence effect by order: {by_order} pp")
-        print(f"  Average: {delta:+.0f} pp. Simultaneous 95% bound [{delta-radius:+.1f}, {delta+radius:+.1f}]")
+        print(
+            f"  Average: {delta:+.0f} pp. Simultaneous 95% bound [{delta - radius:+.1f}, {delta + radius:+.1f}]"
+        )
     primary = all(checks[LUNA, "outsider", label] for label in ("Fourth", "Fifth"))
     require(primary == report["primary_pass"], "Joint decision mismatch")
     print("\nJoint prediction passed:", primary)
