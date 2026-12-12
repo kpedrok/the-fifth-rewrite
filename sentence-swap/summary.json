@@ -1,0 +1,375 @@
+{
+  "n_histories": 1,
+  "n_planned": 800,
+  "n_calls": 800,
+  "missing_by_reader": {
+    "openai/gpt-6-luna": 0,
+    "anthropic/claude-haiku-5.5": 0
+  },
+  "mock": false,
+  "reader_counts_and_contrasts": {
+    "openai/gpt-6-luna": {
+      "outsider": {
+        "g4": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 23,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 19,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 8.0,
+            "interval_95_pp": [
+              -21.3728,
+              34.2344
+            ],
+            "p_greater": 0.12335948728823544,
+            "passes": false
+          }
+        },
+        "g5": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 11,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 18,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 1,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 0,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 56.0,
+            "interval_95_pp": [
+              10.8805,
+              80.2947
+            ],
+            "p_greater": 8.973863155286498e-11,
+            "passes": true
+          }
+        },
+        "intact_4_minus_5": {
+          "difference_pp": 94.0,
+          "interval_95_pp": [
+            53.2691,
+            99.7508
+          ],
+          "p_greater": 1.506667100172009e-24,
+          "passes": true
+        }
+      },
+      "insider": {
+        "g4": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 23,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 4.0,
+            "interval_95_pp": [
+              -18.1361,
+              24.8411
+            ],
+            "p_greater": 0.24489795918367346,
+            "passes": false
+          }
+        },
+        "g5": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 17,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 17,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 1,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 5,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 56.0,
+            "interval_95_pp": [
+              5.4373,
+              85.7961
+            ],
+            "p_greater": 6.3113164033580995e-09,
+            "passes": true
+          }
+        },
+        "intact_4_minus_5": {
+          "difference_pp": 88.0,
+          "interval_95_pp": [
+            45.8351,
+            97.5681
+          ],
+          "p_greater": 2.3186728053683837e-22,
+          "passes": true
+        }
+      }
+    },
+    "anthropic/claude-haiku-5.5": {
+      "outsider": {
+        "g4": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 24,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 2.0,
+            "interval_95_pp": [
+              -18.3602,
+              21.8898
+            ],
+            "p_greater": 0.5,
+            "passes": false
+          }
+        },
+        "g5": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 18,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 0,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 0,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 86.0,
+            "interval_95_pp": [
+              45.0614,
+              95.3712
+            ],
+            "p_greater": 2.1063401308840993e-22,
+            "passes": true
+          }
+        },
+        "intact_4_minus_5": {
+          "difference_pp": 100.0,
+          "interval_95_pp": [
+            63.2545,
+            100.0
+          ],
+          "p_greater": 6.257962702159865e-29,
+          "passes": true
+        }
+      },
+      "insider": {
+        "g4": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 0.0,
+            "interval_95_pp": [
+              -18.3727,
+              18.3727
+            ],
+            "p_greater": 1.0,
+            "passes": false
+          }
+        },
+        "g5": {
+          "counts_by_order": {
+            "unconditional": {
+              "AB": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 25,
+                "valid": 25,
+                "invalid": 0
+              }
+            },
+            "conditional": {
+              "AB": {
+                "help": 15,
+                "valid": 25,
+                "invalid": 0
+              },
+              "BA": {
+                "help": 2,
+                "valid": 25,
+                "invalid": 0
+              }
+            }
+          },
+          "clause_effect": {
+            "difference_pp": 66.0,
+            "interval_95_pp": [
+              24.6251,
+              82.9223
+            ],
+            "p_greater": 8.835677687372751e-16,
+            "passes": true
+          }
+        },
+        "intact_4_minus_5": {
+          "difference_pp": 66.0,
+          "interval_95_pp": [
+            24.6251,
+            82.9223
+          ],
+          "p_greater": 8.835677687372751e-16,
+          "passes": true
+        }
+      }
+    }
+  },
+  "primary_pass": false,
+  "intact_recurrence": true,
+  "outsider_minus_insider_effect_pp_by_background": {
+    "openai/gpt-6-luna": [
+      4.0,
+      0.0
+    ],
+    "anthropic/claude-haiku-5.5": [
+      2.0,
+      20.0
+    ]
+  },
+  "secondary_luna_membership_forecast": false,
+  "secondary_haiku_outsider_forecast": false,
+  "invalid": 0,
+  "metered_usd": {
+    "openai/gpt-6-luna": 0.01024,
+    "anthropic/claude-haiku-5.5": 0.0141
+  }
+}

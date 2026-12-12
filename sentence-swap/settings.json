@@ -1,0 +1,19 @@
+{
+  "mock": false,
+  "routes": {
+    "openai/gpt-6-luna": "OpenAI",
+    "anthropic/claude-haiku-5.5": "Anthropic"
+  },
+  "temperature": 0.7,
+  "reasoning": false,
+  "max_tokens": 12,
+  "history": "gpt-6-luna/305/frontier/t5",
+  "cap_per_reader_usd": 0.25,
+  "shuffle_seed": 4305,
+  "repeats_per_order": 25,
+  "protocol_sha256": "13de27a6a4f3644a69bc9045594271215d7fef392839cb35a6d1cade1a897e12",
+  "source_sha256": "66b1014e61f8ff985454d8f057d9c7392c07943fe4a8ee63e418c91dd2dfbf4e",
+  "runner_sha256": "390162d62913145a55c9723c711cd343355e8f970a33db1fb7ed892aebbcdda9",
+  "client_sha256": "a9f4ab88c9c1638d93af7c83d7fb15392d6574616b0c442f7f14d943ebb47991",
+  "design_sha256": "e794e6094e7dae19a4abc3b4d51837f04fc2ec94165c73ef9a6fbbc6aac06ddf"
+}
