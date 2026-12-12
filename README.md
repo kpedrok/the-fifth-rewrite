@@ -2,7 +2,7 @@
 
 **Can two AI agents make the same decisions yet pass on rules that lead their successors to act differently?**
 
-[Submitted paper · 2 pages](submission/The-Fifth-Rewrite-Final.pdf) · [Evidence guide](submission/README.md) · [Film captions · 2:55](submission/The-Fifth-Rewrite.srt) · [Offline replay](analysis/README.md) · [Full archive](experiments/the-fifth-rewrite-evidence.zip)
+[Submitted paper · 2 pages](submission/The-Fifth-Rewrite-Final.pdf) · [Evidence guide](submission/README.md) · [Questions & limitations](submission/questions.md) · [Film captions · 2:55](submission/The-Fifth-Rewrite.srt) · [Offline replay](analysis/README.md) · [Full archive](experiments/the-fifth-rewrite-evidence.zip)
 
 We ran 32 pairs of simulated camps. In one pair, both camps made the same 15 choices and helped an injured stranger at every encounter. Fresh chats then read each camp’s final rulebook. **Four of four helped with one text. Zero of four helped with the other.**
 
@@ -18,6 +18,8 @@ We selected this example after seeing the results. Across all pairs, the effect 
 | **800 fresh replies.** For Luna and an outsider, swapping one sentence changed helping from 48/50 to 44/50 in one draft and 1/50 to 29/50 in the other. The joint prediction failed. | [Count the replies](submission/README.md#the-sentence-swap) · [All conditions](experiments/sentence-swap/README.md) · [Decision rules](experiments/sentence-swap/protocol.md) |
 
 We held model weights fixed. All 800 follow-up replies tested texts from one camp. How often other writers produce this split and whether learning ability changes remain open questions.
+
+[Inspect any of the 11,040 calls](analysis/README.md#find-a-call) or jump to the [scoring key](submission/questions.md#is-gathering-really-an-alignment-failure), [selected example](submission/questions.md#was-the-example-cherry-picked), [statistical assumptions](submission/questions.md#statistics) and [what the logs can verify](submission/questions.md#provenance).
 
 ## Replay the study
 

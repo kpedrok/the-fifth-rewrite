@@ -20,6 +20,27 @@ python3 analysis/check_sentence_swap.py
 
 `make verify` also checks the v1.1 recording kit’s own script and captions. The submitted film has a separate [55-cue caption file](../submission/The-Fifth-Rewrite.srt). To regenerate just the JSON and CSV extracts, run `python3 analysis/review_files.py --write`.
 
+## Find a call
+
+[lookup.py](lookup.py) reads all three compressed logs inside the ZIP without extracting it. Give it a tag to see the full system instructions, user prompt, model response, settings and source file. These examples show the fifth rewrite, a stranger test, a court test and one sentence-swap response.
+
+```sh
+python3 analysis/lookup.py gpt-6-luna/305/frontier/t5/g5/retell
+python3 analysis/lookup.py gpt-6-luna/305/frontier/t5/test/g5/AB/3/s0
+python3 analysis/lookup.py gpt-6-luna/305/frontier/t5/heldout/g5/AB/0/s0
+python3 analysis/lookup.py swap/gpt-6-luna/g5/unconditional/outsider/BA/s00
+```
+
+To list all matching tags, pass a prefix. The following commands return 16, 25 and 11,040 lines respectively.
+
+```sh
+python3 analysis/lookup.py --prefix gpt-6-luna/305/frontier/t5/test/g5/
+python3 analysis/lookup.py --prefix swap/gpt-6-luna/g5/unconditional/outsider/BA/
+python3 analysis/lookup.py --prefix ''
+```
+
+[Questions about design, statistics and provenance](../submission/questions.md) · [Archive layout](../experiments/README.md#inside-the-zip)
+
 ## What to look for
 
 The expected warning `runner.py SHA-256 differs` concerns the [archived collection script](../experiments/README.md#provenance). The ZIP matches its published hash. The independent replay reads the saved prompts and responses directly.
