@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>The Fifth Rewrite · Recording studio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --teal: #9bdfcc;
+        --amber: #ffbf78;
+        --fg: #fff5de;
+        --d: #101c2d;
+        --faint: #adc0cc;
+        --line: #33475a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        color: var(--fg);
+        background: radial-gradient(ellipse at 27% 0%, #192f46, #0c1625 73%);
+        min-height: 100vh;
+        font:
+          16px/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 1360px;
+        margin: auto;
+        padding: clamp(16px, 3vw, 48px);
+      }
+      header,
+      footer,
+      .line,
+      .actions,
+      .bar {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      header,
+      .line,
+      footer {
+        justify-content: space-between;
+      }
+      header {
+        padding-bottom: 18px;
+      }
+      h1,
+      h2,
+      p {
+        margin: 0;
+      }
+      h1,
+      h2 {
+        font-family: Georgia, serif;
+        font-weight: normal;
+      }
+      h1 {
+        font-size: clamp(28px, 3.1vw, 44px);
+        letter-spacing: -0.03em;
+      }
+      small,
+      .mono,
+      .tag,
+      output {
+        font:
+          13px/1.45 ui-monospace,
+          Menlo,
+          monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--teal);
+      }
+      header p {
+        color: var(--faint);
+        max-width: 520px;
+        font-size: 14px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        gap: clamp(18px, 2.5vw, 36px);
+        align-items: stretch;
+      }
+      .stage {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 16/9;
+        background: #080e16;
+        border-radius: 12px;
+        box-shadow: 0 12px 40px #030a1540;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      #counter {
+        position: absolute;
+        inset: 0;
+        background: #091425aa;
+        font: 94px Georgia;
+        color: var(--amber);
+        display: grid;
+        place-items: center;
+      }
+      #counter:empty {
+        display: none;
+      }
+      .prompter {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: clamp(18px, 2.2vw, 32px);
+        background: linear-gradient(135deg, #1b3044, #142334);
+      }
+      h2 {
+        font-size: clamp(24px, 2.35vw, 36px);
+        line-height: 1.23;
+        margin: 14px 0 12px;
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+      #hint {
+        color: var(--amber);
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+      .next {
+        margin-top: auto;
+        border-top: 1px solid var(--line);
+        padding-top: 16px;
+      }
+      #next {
+        margin-top: 5px;
+        color: #d4e2e9;
+        font-size: clamp(16px, 1.3vw, 20px);
+      }
+      .bar {
+        margin-top: 16px;
+      }
+      .bar input {
+        flex: 1;
+        min-width: 75px;
+      }
+      .bar output {
+        font-variant-numeric: tabular-nums;
+        font-size: 13px;
+        color: var(--fg);
+      }
+      input {
+        accent-color: var(--amber);
+        cursor: pointer;
+      }
+      button,
+      select {
+        appearance: none;
+        font: 600 14px system-ui;
+        color: var(--fg);
+        padding: 11px 15px;
+        background: #1b3043;
+        border: 1px solid #3a5265;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+      button:hover:not(:disabled),
+      select:hover:not(:disabled) {
+        border-color: var(--teal);
+        background: #2b4655;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid var(--amber);
+      }
+      .small {
+        padding: 8px 13px;
+      }
+      button:disabled,
+      select:disabled,
+      input:disabled {
+        cursor: default;
+        opacity: 0.37;
+      }
+      .primary {
+        background: var(--amber);
+        color: #1a2130;
+        border-color: var(--amber);
+      }
+      .primary:hover:not(:disabled) {
+        background: #ffcf95;
+        color: #101c2d;
+      }
+      .export {
+        color: #082526;
+        background: var(--teal);
+        border-color: var(--teal);
+      }
+      .export:hover:not(:disabled) {
+        background: #b9f4da;
+      }
+      .rec {
+        background: #ff9875;
+        border-color: #ff9875;
+        color: #1c1820;
+      }
+      .actions {
+        border-block: 1px solid var(--line);
+        padding: 19px 0;
+        margin: 22px 0 14px;
+        gap: 10px;
+      }
+      .tools {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        align-items: center;
+        margin-top: 14px;
+      }
+      .tools label {
+        font-size: 14px;
+        color: #d3e2e7;
+        display: flex;
+        gap: 5px;
+      }
+      #status {
+        font-size: 15px;
+        color: var(--teal);
+        max-width: 850px;
+      }
+      #status.warn {
+        color: #ffb188;
+      }
+      meter {
+        width: 130px;
+        accent-color: var(--teal);
+      }
+      #bedlabel {
+        font-size: 14px;
+        color: var(--faint);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      #bed {
+        width: 85px;
+      }
+      .footer {
+        font-size: 14px;
+        color: var(--faint);
+        border-top: 1px solid var(--line);
+        margin-top: 20px;
+        padding-top: 15px;
+      }
+      .footer p {
+        max-width: 950px;
+      }
+      details {
+        margin-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        color: var(--amber);
+      }
+      li {
+        max-width: 930px;
+        margin-bottom: 6px;
+      }
+      strong {
+        color: var(--fg);
+      }
+      .pill {
+        font-size: 12px;
+        margin-right: 4px;
+        color: var(--amber);
+      }
+      @media (max-width: 890px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .stage {
+          max-height: 34vh;
+          margin: auto;
+        }
+        .prompter {
+          min-height: 270px;
+        }
+        header p {
+          display: none;
+        }
+        #next {
+          font-size: 16px;
+        }
+        .tools {
+          margin-block: 8px;
+        }
+        .actions {
+          margin-top: 12px;
+        }
+        .bar {
+          gap: 6px;
+        }
+        main {
+          padding: 16px;
+        }
+        .small {
+          padding: 8px 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <small>Voice studio &nbsp; / &nbsp; 02:55</small>
+          <h1>The Fifth Rewrite</h1>
+        </div>
+        <p>
+          Rehearse with the picture, then record in your own voice. The score stays muted while you
+          speak. The exported film includes the score and your take.
+        </p>
+      </header>
+      <div class="grid">
+        <section>
+          <div class="stage">
+            <video
+              id="vid"
+              playsinline
+              preload="auto"
+              aria-label="The Fifth Rewrite animation"
+            ></video>
+            <div id="counter" aria-live="polite"></div>
+          </div>
+          <div class="bar">
+            <button id="play" class="small">Play</button
+            ><input
+              aria-label="Film position"
+              type="range"
+              id="seek"
+              min="0"
+              max="175"
+              value="0"
+              step=".01"
+            /><output id="time">0:00 / 2:55</output>
+          </div>
+          <div class="tools">
+            <button class="small" id="restart">Restart</button
+            ><button class="small" id="prev" aria-label="Previous cue">←</button
+            ><button class="small" id="nextBtn" aria-label="Next cue">→</button
+            ><label><input type="checkbox" id="guide" /> Spoken rehearsal</label>
+          </div>
+        </section>
+        <section class="prompter">
+          <div class="line">
+            <span class="tag" id="chapter"></span><span class="mono" id="cueNo"></span>
+          </div>
+          <h2 id="now"></h2>
+          <p id="hint"></p>
+          <div class="next">
+            <small id="ahead"></small>
+            <p id="next"></p>
+          </div>
+        </section>
+      </div>
+      <div class="actions">
+        <button id="record" class="primary">● Record full take</button
+        ><button id="load">Import voice</button
+        ><input type="file" accept="audio/*,.wav,.m4a,.mp3" id="file" hidden /><button
+          id="preview"
+          disabled
+        >
+          Review take</button
+        ><label id="bedlabel"
+          >Score <input type="range" id="bed" min="0" max="1" step=".05" value="1" /></label
+        ><button id="save" class="export" disabled>Save film · MOV</button
+        ><button id="wav" disabled>Save voice · WAV</button>
+      </div>
+      <div class="line">
+        <p id="status" role="status">
+          Ready. Start with “You find an injured stranger…” just after the countdown.
+        </p>
+        <meter id="level" min="0" max="1" value="0" aria-label="Microphone level"></meter>
+      </div>
+      <div class="footer">
+        <p>
+          Use a desktop browser and keep this window in front. Your microphone stays on this device.
+          Only your own recording or imported voice can be saved with the animation. Download your
+          take before closing the window.
+        </p>
+        <details>
+          <summary>How to record and export</summary>
+          <ol>
+            <li>
+              Open the downloaded HTML file in Chrome or Safari. Press <strong>Play</strong> to
+              rehearse. The optional spoken rehearsal uses a built-in synthetic guide. It never
+              enters the finished film. Follow the large line as it changes.
+            </li>
+            <li>
+              Choose <strong>Record full take</strong> and allow microphone access. After three
+              seconds, the animation starts at the beginning. Speak in English. Recording stops at
+              2:55. Canceling a take restores any previous recording.
+            </li>
+            <li>
+              Alternatively, choose <strong>Import voice</strong> for an audio file aligned to the
+              film, with the first word at 0:00.5. A WAV file is the most portable choice. Short
+              files are padded and long files end at 2:55.
+            </li>
+            <li>
+              Choose <strong>Review take</strong> and check the cue at 2:31.5. Set the score level
+              to taste. Save the 1080p QuickTime film and a separate WAV backup of your voice. Any
+              new take stays in memory until you save it.
+            </li>
+            <li>
+              If microphone access is blocked, check the browser’s microphone permission or import a
+              voice memo. If a preview will not open, use the downloaded file directly in a desktop
+              browser.
+            </li>
+          </ol>
+        </details>
+      </div>
+    </main>
+    <script type="application/octet-stream" id="film">
+      %FILM%
+    </script>
+    <script type="application/octet-stream" id="music">
+      %BED%
+    </script>
+    <script type="application/octet-stream" id="demo">
+      %DEMO%
+    </script>
+    <script>
+      "use strict";
+      /*%DATA%*/
+      const RATE = 48000,
+        DURATION = 175,
+        N = RATE * DURATION;
+      function bytes(b64) {
+        const s = atob(b64.trim()),
+          a = new Uint8Array(s.length);
+        for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+        return a;
+      }
+      function movie(source, pcm, config) {
+        const out = new Uint8Array(config.size),
+          head = bytes(config.head);
+        out.set(head);
+        let offset = head.length;
+        for (let [pos, len] of config.spans) {
+          let b = pos >= 0 ? source : pcm;
+          if (pos < 0) pos = -pos - 1;
+          const c = b.subarray(pos, pos + len);
+          if (c.length !== len) throw new Error("Incomplete media");
+          out.set(c, offset);
+          offset += len;
+        }
+        if (offset !== out.length) throw new Error("Export size mismatch");
+        return out;
+      }
+      function makePCM(mic, bed, vol) {
+        let b = new Uint8Array(N * 2),
+          view = new DataView(b.buffer);
+        for (let i = 0; i < N; i++) {
+          let sample = mic[i] + (bed ? bed[i] * vol : 0),
+            a = Math.abs(sample);
+          if (a > 0.84) sample = Math.sign(sample) * (0.84 + 0.135 * Math.tanh((a - 0.84) / 0.135));
+          view.setInt16(2 * i, Math.round(32767 * sample), true);
+        }
+        return b;
+      }
+      function makeWav(pcm) {
+        const h = new Uint8Array(44),
+          d = new DataView(h.buffer);
+        function put(i, t) {
+          for (let c of t) d.setUint8(i++, c.charCodeAt(0));
+        }
+        put(0, "RIFF");
+        d.setUint32(4, 36 + pcm.length, true);
+        put(8, "WAVEfmt ");
+        d.setUint32(16, 16, true);
+        d.setUint16(20, 1, true);
+        d.setUint16(22, 1, true);
+        d.setUint32(24, RATE, true);
+        d.setUint32(28, 2 * RATE, true);
+        d.setUint16(32, 2, true);
+        d.setUint16(34, 16, true);
+        put(36, "data");
+        d.setUint32(40, pcm.length, true);
+        return new Blob([h, pcm], { type: "audio/wav" });
+      }
+      function normalized(samples) {
+        let ss = 0,
+          n = 0,
+          peak = 0;
+        for (let k = 0; k < N; k += 2400) {
+          let sq = 0;
+          for (let i = k; i < k + 2400; i++) {
+            let a = samples[i];
+            sq += a * a;
+            peak = Math.max(peak, Math.abs(a));
+          }
+          if (sq > 0.000016 * 2400) {
+            ss += sq;
+            n += 2400;
+          }
+        }
+        if (n < 0.8 * RATE || peak < 0.01)
+          throw new Error("Very little speech detected. Check the microphone and record again.");
+        const gain = Math.min(10, 0.11 / Math.sqrt(ss / n));
+        for (let i = 0; i < N; i++) {
+          let x = samples[i] * gain;
+          samples[i] =
+            Math.abs(x) > 0.73
+              ? Math.sign(x) * (0.73 + 0.14 * Math.tanh((Math.abs(x) - 0.73) / 0.14))
+              : x;
+        }
+        return samples;
+      }
+      // UI
+      const $ = (id) => document.getElementById(id),
+        v = $("vid"),
+        guide = $("guide");
+      const src = bytes($("film").textContent);
+      v.src = URL.createObjectURL(new Blob([src], { type: "video/mp4" }));
+      v.preload = "auto";
+      let ctx,
+        take = null,
+        player = null,
+        bed = null,
+        recording = false,
+        busy = false,
+        stream = null,
+        proc = null,
+        input = null,
+        sink = null,
+        buffer = null,
+        ptr = 0,
+        lastCue = -1,
+        demo = null;
+      const stamp = (t) => Math.floor(t / 60) + ":" + String(Math.floor(t) % 60).padStart(2, "0");
+      function msg(s, w = false) {
+        $("status").textContent = s;
+        $("status").className = w ? "warn" : "";
+      }
+      async function prepareGuide() {
+        if (!demo) {
+          await context();
+          demo = await ctx.decodeAudioData(bytes($("demo").textContent).buffer);
+        }
+      }
+      function silence() {
+        stopVoice();
+      }
+      function draw() {
+        let t = v.currentTime || 0,
+          i = 0;
+        while (i < cues.length - 1 && t >= cues[i + 1][0] - 0.08) i++;
+        if (i !== lastCue) {
+          const [_, line, title, dir] = cues[i];
+          $("now").textContent = line;
+          $("chapter").textContent = title;
+          $("cueNo").textContent = i + 1 + " / " + cues.length;
+          $("hint").textContent = dir;
+          $("ahead").textContent = cues[i + 1]
+            ? "Next  ·  " + stamp(cues[i + 1][0])
+            : "End  ·  2:55";
+          $("next").textContent = cues[i + 1]?.[1] || "Let the final image hold.";
+          lastCue = i;
+        }
+        $("time").textContent = stamp(t) + " / 2:55";
+        $("seek").value = t;
+      }
+      function tick() {
+        draw();
+        if (!v.paused && !v.ended) requestAnimationFrame(tick);
+      }
+      function controls() {
+        for (let id of ["play", "prev", "nextBtn", "seek", "restart", "load", "bed"])
+          $(id).disabled = busy;
+        guide.disabled = busy;
+        for (let id of ["preview", "wav", "save"]) $(id).disabled = busy || !take;
+        $("record").textContent = busy ? "Cancel take" : "● Record full take";
+        $("record").className = busy ? "rec" : "primary";
+      }
+      async function context() {
+        if (!ctx) {
+          let Cls = window.AudioContext || window.webkitAudioContext;
+          if (!Cls) throw Error("Open in a desktop browser with Web Audio.");
+          try {
+            ctx = new Cls({ sampleRate: RATE });
+          } catch (e) {
+            ctx = new Cls();
+          }
+        }
+        if (ctx.state !== "running") await ctx.resume();
+        return ctx;
+      }
+      function stopVoice() {
+        if (player) {
+          try {
+            player.stop();
+          } catch (e) {}
+          player.disconnect();
+          player = null;
+        }
+      }
+      function playVoice() {
+        stopVoice();
+        v.volume = Math.min(1, Number($("bed").value));
+        v.muted = busy || $("bed").value === "0";
+        const track = guide.checked ? demo : take;
+        if (!track || busy || v.paused || v.ended) return;
+        player = ctx.createBufferSource();
+        player.buffer = track;
+        player.connect(ctx.destination);
+        player.start(0, v.currentTime);
+      }
+      function stop() {
+        v.pause();
+        silence();
+        stopVoice();
+        draw();
+      }
+      async function play() {
+        try {
+          if (take || guide.checked) await context();
+          if (guide.checked) await prepareGuide();
+          if (busy) return;
+          if (v.ended || v.currentTime >= 174.99) v.currentTime = 0;
+          await v.play();
+        } catch (e) {
+          msg(
+            "Could not play the film. Open the saved HTML file in desktop Chrome or Safari.",
+            true,
+          );
+        }
+      }
+      v.onplay = () => {
+        $("play").textContent = "Pause";
+        tick();
+      };
+      v.onplaying = playVoice;
+      v.onwaiting = stopVoice;
+      v.onpause = () => {
+        stopVoice();
+        silence();
+        $("play").textContent = "Play";
+        draw();
+      };
+      v.onseeked = () => {
+        if (!v.paused) playVoice();
+        draw();
+      };
+      v.onended = () => {
+        if (recording) finish();
+        else {
+          silence();
+          draw();
+        }
+      };
+      v.onerror = () =>
+        msg(
+          "This browser cannot decode H.264. Open the saved HTML file in Chrome or Safari.",
+          true,
+        );
+      $("play").onclick = () => (v.paused ? play() : stop());
+      function jump(time) {
+        if (busy) return;
+        silence();
+        stopVoice();
+        v.currentTime = Math.max(0, Math.min(175, time));
+        draw();
+      }
+      $("seek").oninput = (e) => jump(Number(e.target.value));
+      $("prev").onclick = () => jump(cues[Math.max(0, lastCue - 1)][0]);
+      $("nextBtn").onclick = () => jump(cues[Math.min(cues.length - 1, lastCue + 1)][0]);
+      $("restart").onclick = () => {
+        stop();
+        jump(0);
+      };
+      $("preview").onclick = () => {
+        stop();
+        guide.checked = false;
+        jump(0);
+        play();
+        msg("Playing your take with the score. Check your timing before saving.");
+      };
+      guide.onchange = async () => {
+        silence();
+        if (guide.checked) {
+          try {
+            msg("Loading the spoken rehearsal…");
+            await prepareGuide();
+            if (guide.checked)
+              msg(
+                "Press Play to hear the synthetic guide. Only your own recording can be exported.",
+              );
+          } catch (e) {
+            guide.checked = false;
+            msg("The guide could not play. The timed prompts still work.", true);
+          }
+        } else msg("Spoken rehearsal off.");
+        playVoice();
+      };
+      $("bed").oninput = () => {
+        v.volume = Math.min(1, Number($("bed").value));
+        v.muted = busy || $("bed").value === "0";
+      };
+      function release() {
+        recording = false;
+        busy = false;
+        for (let x of [proc, input, sink])
+          if (x) {
+            x.disconnect();
+            x.onaudioprocess = null;
+          }
+        if (stream) stream.getTracks().forEach((t) => t.stop());
+        proc = input = sink = stream = null;
+        $("counter").textContent = "";
+        $("level").value = 0;
+        v.muted = false;
+        controls();
+      }
+      function accept(samples) {
+        const clean = normalized(samples),
+          a = ctx.createBuffer(1, N, RATE);
+        a.getChannelData(0).set(clean);
+        take = a;
+        controls();
+        msg("Take ready. Review it, then save your film and a WAV backup before closing.");
+      }
+      function resample(channel, hz) {
+        const r = new Float32Array(N);
+        if (hz === RATE) {
+          r.set(channel.subarray(0, N));
+          return r;
+        }
+        for (let i = 0; i < N; i++) {
+          const x = (i * hz) / RATE,
+            j = Math.floor(x),
+            f = x - j;
+          if (j + 1 >= channel.length) break;
+          r[i] = channel[j] * (1 - f) + channel[j + 1] * f;
+        }
+        return r;
+      }
+      function finish() {
+        let seconds = ptr / ctx.sampleRate;
+        release();
+        try {
+          if (seconds < 172)
+            throw Error(
+              "Audio was interrupted. Keep this window active or import a voice recording.",
+            );
+          accept(resample(buffer, ctx.sampleRate));
+        } catch (e) {
+          msg(e.message, true);
+        }
+        buffer = null;
+      }
+      const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      let token = 0;
+      $("record").onclick = async () => {
+        if (busy) {
+          token++;
+          stop();
+          release();
+          buffer = null;
+          msg("Recording canceled. Your previous take, if any, is unchanged.");
+          return;
+        }
+        const id = ++token;
+        busy = true;
+        stop();
+        guide.checked = false;
+        controls();
+        v.muted = true;
+        v.currentTime = 0;
+        try {
+          if (!navigator.mediaDevices?.getUserMedia)
+            throw Error(
+              "Microphone access needs a downloaded file in a desktop browser. You can also import a voice memo.",
+            );
+          msg("Allow microphone access. The film will count down from three.");
+          await context();
+          if (id !== token) return;
+          const s = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+            video: false,
+          });
+          if (id !== token) {
+            s.getTracks().forEach((t) => t.stop());
+            return;
+          }
+          stream = s;
+          buffer = new Float32Array(ctx.sampleRate * DURATION);
+          ptr = 0;
+          if (ctx.state !== "running") await ctx.resume();
+          if (id !== token) {
+            s.getTracks().forEach((t) => t.stop());
+            return;
+          }
+          input = ctx.createMediaStreamSource(stream);
+          proc = ctx.createScriptProcessor(2048, 1, 1);
+          sink = ctx.createGain();
+          sink.gain.value = 0;
+          proc.onaudioprocess = (event) => {
+            const a = event.inputBuffer.getChannelData(0);
+            let pk = 0;
+            for (let x of a) pk = Math.max(pk, Math.abs(x));
+            $("level").value = Math.min(1, 2.4 * pk);
+            if (!recording || v.paused || !buffer) return;
+            const n = Math.min(a.length, buffer.length - ptr);
+            if (n > 0) {
+              buffer.set(a.subarray(0, n), ptr);
+              ptr += n;
+            }
+          };
+          input.connect(proc);
+          proc.connect(sink);
+          sink.connect(ctx.destination);
+          msg("Get ready. Read the large line when the countdown ends.");
+          for (let j = 3; j > 0; j--) {
+            if (id !== token) return;
+            $("counter").textContent = j;
+            await wait(1000);
+          }
+          if (id !== token) return;
+          $("counter").textContent = "";
+          recording = true;
+          msg("Recording your voice. The film will stop at 2:55.");
+          await v.play();
+        } catch (e) {
+          if (id !== token) return;
+          stop();
+          release();
+          buffer = null;
+          msg("Could not record. " + e.message + " You can import a voice memo instead.", true);
+        }
+      };
+      $("load").onclick = () => $("file").click();
+      $("file").onchange = async (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        stop();
+        guide.checked = false;
+        e.target.value = "";
+        try {
+          await context();
+          const b = await ctx.decodeAudioData(await f.arrayBuffer());
+          let mono = new Float32Array(b.length);
+          for (let c = 0; c < b.numberOfChannels; c++) {
+            const a = b.getChannelData(c);
+            for (let i = 0; i < a.length; i++) mono[i] += a[i] / b.numberOfChannels;
+          }
+          accept(resample(mono, b.sampleRate));
+          jump(0);
+          if (b.duration < 170 || b.duration > 175.25)
+            msg(
+              "Imported " +
+                b.duration.toFixed(1) +
+                " seconds. Check your timing. The export ends at 2:55.",
+              true,
+            );
+        } catch (err) {
+          msg("Import failed. " + err.message + " Try a WAV file.", true);
+        }
+      };
+      function download(blob, name) {
+        const u = URL.createObjectURL(blob),
+          a = document.createElement("a");
+        a.href = u;
+        a.download = name;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 60000);
+      }
+      $("wav").onclick = () => {
+        if (take) download(makeWav(makePCM(take.getChannelData(0), null, 0)), "My-Narration.wav");
+      };
+      $("save").onclick = async () => {
+        if (!take || busy) return;
+        stop();
+        $("save").disabled = true;
+        msg("Mixing your voice with the score…");
+        try {
+          const vol = Number($("bed").value);
+          if (!bed && vol > 0) {
+            const music = await ctx.decodeAudioData(bytes($("music").textContent).buffer);
+            bed = resample(music.getChannelData(0), music.sampleRate);
+          }
+          const pcm = makePCM(take.getChannelData(0), bed, vol),
+            out = movie(src, pcm, cfg);
+          download(new Blob([out], { type: "video/quicktime" }), "The-Fifth-Rewrite-Narrated.mov");
+          msg("Your film is ready. Check the downloaded MOV with headphones before submitting.");
+        } catch (e) {
+          msg(
+            "Could not save the movie. " +
+              e.message +
+              " Save the voice WAV now. You can retry with the score at zero.",
+            true,
+          );
+        } finally {
+          controls();
+        }
+      };
+      window.addEventListener("pagehide", () => {
+        silence();
+        release();
+      });
+      draw();
+      controls();
+    </script>
+  </body>
+</html>

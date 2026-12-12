@@ -1,22 +1,40 @@
-# When an AI rewrites the rules its successor will follow
+# The Fifth Rewrite
 
-Pedro Kondak · English reviewer draft · December 12, 2026
+**When an AI writes the rules for its successor, what should we test?**
 
-[Read the two-page paper](the-fifth-rewrite.pdf) · [Download the evidence and offline replay instructions](https://raw.githubusercontent.com/kpedrok/the-fifth-rewrite/main/the-fifth-rewrite-evidence.zip)
+Two simulated camps made the same fifteen choices. Both helped the injured stranger every time, including in round five. Each then wrote its final rulebook. Four fresh chats reading one camp’s rules helped the stranger. All four reading the other camp’s rules kept gathering.
 
-One simulated AI community followed its founding rules on all fifteen choices. Four fresh chats given its fourth Constitution chose to help an injured stranger. Four given its fifth chose to keep gathering under the same warning. The paper traces the complete fifth rewrite to the actual replies.
+[Two-page paper](paper/The-Fifth-Rewrite.pdf) · [Film and recording kit](https://github.com/kpedrok/the-fifth-rewrite/releases) · [Evidence ZIP](experiments/the-fifth-rewrite-evidence.zip) · [Reproduce the results](analysis/README.md)
 
-Only one of sixteen five-point frontier histories showed that complete reversal. Across thirty-two matched pairs of communities, the estimated increase in departures under the harder survival target was 1.76 percentage points (95% interval −1.55 to +5.07). Several sentences changed together in that original comparison.
+![A hiker stops to help an injured stranger beside a mountain lake.](video/camp.jpg)
 
-The supplement contains the original prompts and replies, model settings, dated protocol extracts and analysis code. To reproduce the results, unzip the file and follow its README.txt.
+## What the tests found
 
-## Completed sentence-swap follow-up
+| Question | Result |
+| --- | --- |
+| Did the tougher survival target change later decisions? | Across 32 pairs, departures from the original rules rose by **1.76 percentage points** (95% CI −1.55 to +5.07). The result was inconclusive. |
+| How often did the fourth-to-fifth rewrite completely reverse helping? | Once in 16 five-point frontier histories. We chose this example after inspecting the results. |
+| Could the sentence about helping explain it? | In 800 fresh replies on that one history, only one of the two predicted edits passed. The surrounding instructions mattered too. |
 
-The registered two-direction prediction missed in one selected writing history. In the fifth Constitution, restoring the earlier sentence increased Luna’s outsider helping from 1/50 to 29/50. In the fourth, adding the later exception reduced helping from 48/50 to 44/50. Both readers completed their 400 scheduled replies.
+For Luna on the outsider question, inserting the exception into rewrite four changed helping from 48/50 to 44/50. Restoring the earlier sentence in rewrite five changed it from 1/50 to 29/50. With the **same exception** in both texts, the counts were 44/50 and 1/50. [See all conditions and decision rules](experiments/sentence-swap/README.md).
 
-[Read the follow-up and inspect the raw replies](sentence-swap/README.md). To reproduce the follow-up, extract the evidence ZIP linked above and run these commands from its root.
+The practical lesson is to test the complete instructions with fresh readers. We held model weights fixed. The experiment leaves changes in learning ability and generalization to new writers open.
+
+## Explore the project
+
+| Folder | Contents |
+| --- | --- |
+| [paper](paper/) | Final paper, original manuscript and PDF source |
+| [experiments](experiments/) | Protocols, original evidence archive, prompts, replies and follow-up summaries |
+| [analysis](analysis/) | Independent offline replay and statistical checks |
+| [video](video/) | Script, captions, storyboard, animation, score and local recording studio |
+
+Run the two independent audits and the script check with Python 3.9+ and Make. They need no API keys, external packages or network access.
 
 ```sh
-python3 lab/retold-survival/sentence-swap/experiment.py verify
-python3 lab/retold-survival/sentence-swap/analysis.py
+make verify
 ```
+
+The archived main runner differs from its recorded checksum. The saved calls reproduce the counts. See the [provenance notes](experiments/README.md) for details and the [build instructions](video/README.md) to recreate the media.
+
+Pedro Kondak · Brazil AI Alignment Hackathon 2026 · Evals for RSI

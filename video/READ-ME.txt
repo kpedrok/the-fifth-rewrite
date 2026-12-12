@@ -1,0 +1,52 @@
+THE FIFTH REWRITE
+Two-page paper and 2:55 film
+
+Start with Rehearsal-Only.mp4 to see the complete story and hear the timing.
+This preview has a synthetic guide voice. The hackathon requires your own
+English narration. Keep the rehearsal out of your submission.
+
+Record in a desktop browser
+
+1. Extract this folder. Open Recording-Studio.html in Chrome or Safari.
+   The film, score, script and optional spoken rehearsal are built in.
+2. Choose Record full take and allow microphone access. Watch the countdown.
+   The first line starts half a second into the film. The score is muted
+   during recording. You can also import a voice track timed to the picture.
+3. Choose Review take. Listen for the first reveal at 0:29, the second
+   sentence at 1:51.6 and the return to the fifth rulebook at 2:31.5.
+4. Choose Save film to download the narrated 1080p MOV, then Save voice for
+   a WAV backup. Save both before closing the window. Play the download
+   through the end and check your voice and the score.
+5. Use the paper and the video narrated by you for the submission. The
+   separate captions follow the written script. Adjust their timing if needed.
+
+Included
+
+paper/The-Fifth-Rewrite.pdf              Two-page write-up with evidence links
+Recording-Studio.html                    Self-contained recorder and teleprompter
+Rehearsal-Only.mp4                       Synthetic narration for timing practice
+video/The-Fifth-Rewrite.mp4              Clean 1080p animation with score alone
+video/Fifth-Rewrite-Narration.pdf        Script, storyboard and direction
+video/Narration.txt                      Just the spoken lines
+video/The-Fifth-Rewrite.srt              English captions
+
+An alternative for editors
+
+Import video/The-Fifth-Rewrite.mp4 into your editor. Keep its score, record your
+English narration on another track and export the 2:55 timeline at 1080p.
+If the upload page needs MP4 and you have FFmpeg installed, run this command
+from the folder containing the MOV exported by the recorder.
+
+ffmpeg -i The-Fifth-Rewrite-Narrated.mov -c:v copy -c:a aac -b:a 192k -movflags +faststart The-Fifth-Rewrite-Narrated.mp4
+
+Review notes
+
+- The writing camp made all three round-five choices before its final rewrite.
+  It helped the stranger in round five. Readers made the later decisions.
+- In the original comparison, holding the five-point camp fixed, the fourth
+  and fifth rulebooks each had four reader replies on the stranger dilemma.
+  The follow-up used 50 per condition on one selected writing history.
+- The primary pressure result was inconclusive. Only one swap reached both
+  thresholds in the joint test. Learning ability was not evaluated.
+- Offline replay reproduced the results. The archived main script's checksum
+  differs from the saved value. See page one for the limitation.
